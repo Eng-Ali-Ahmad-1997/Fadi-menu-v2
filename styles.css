@@ -367,6 +367,7 @@ img{max-width:100%;display:block}
 .total b{color:var(--price)}
 
 /* order form */
+.req{color:#c0392b;font-weight:700}
 .field{margin-bottom:14px}
 .field > label,.field > .lbl{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
 .input,.select,.textarea{

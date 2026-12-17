@@ -507,7 +507,14 @@
   function orderFormHtml() {
     const st = state.data.settings || {};
     const branches = st.branches || [];
-    const branchOptions = branches.map((b, i) => `<option value="${esc(b.name_ar || b.name_en)}"${i === 0 ? ' selected' : ''}>${esc(b.name_ar || b.name_en)}</option>`).join('');
+    const branchOptions = [
+      '<option value="" selected disabled>اختر الفرع…</option>',
+      ...branches.map((b) => {
+        const name = b.name_ar || b.name_en || '';
+        const ph = (b.phones || [])[0] || '';
+        return `<option value="${esc(name)}" data-phone="${esc(ph)}">${esc(name)}${ph ? ' — ' + esc(ph) : ''}</option>`;
+      })
+    ].join('');
 
     return `
       <div style="height:1px;background:var(--line);margin:16px 0 18px"></div>
@@ -528,8 +535,8 @@
         </div>
       </div>
       <div class="field" data-branch>
-        <label for="oBranch">الفرع</label>
-        <select class="select" id="oBranch">${branchOptions}</select>
+        <label for="oBranch">الفرع <span class="req">*</span></label>
+        <select class="select" id="oBranch" required>${branchOptions}</select>
       </div>
       <div class="field" data-addr>
         <label for="oAddr">العنوان</label>
@@ -539,7 +546,7 @@
         <label for="oNote">ملاحظات (اختياري)</label>
         <textarea class="textarea" id="oNote" placeholder="أي طلبات خاصة..."></textarea>
       </div>
-      <p class="hint">بيتم إرسال الطلب عبر واتساب لتأكيده مع المطعم.</p>`;
+      <p class="hint">الطلب بينرسل ع واتساب الفرع يلي بتختاره — لازم تختار الفرع أول شي.</p>`;
   }
 
   function bindOrderForm() {
@@ -550,7 +557,7 @@
     const sync = () => {
       const mode = sheet.querySelector('input[name="oMode"]:checked').value;
       addr.hidden = mode !== 'delivery';
-      branch.hidden = mode === 'delivery';
+      branch.hidden = false;
     };
     modes.forEach((m) => m.addEventListener('change', sync));
     sync();
@@ -573,12 +580,18 @@
     const name = (sheet.querySelector('#oName').value || '').trim();
     const phone = (sheet.querySelector('#oPhone').value || '').replace(/[^\d+]/g, '');
     const mode = sheet.querySelector('input[name="oMode"]:checked').value;
-    const branch = (sheet.querySelector('#oBranch') || {}).value || '';
+    const branchSel = sheet.querySelector('#oBranch');
+    const branch = (branchSel && branchSel.value) || '';
+    const branchPhone = (branchSel && branchSel.selectedOptions[0] && branchSel.selectedOptions[0].dataset.phone) || '';
     const addr = (sheet.querySelector('#oAddr') || {}).value || '';
     const note = (sheet.querySelector('#oNote').value || '').trim();
 
     if (name.length < 2) return toast('اكتب اسمك أول شي', true);
     if (phone.replace(/\D/g, '').length < 9) return toast('رقم الهاتف غير صحيح', true);
+    if (!branch) {
+      if (branchSel) branchSel.focus({ preventScroll: false });
+      return toast('اختر الفرع أول شي', true);
+    }
     if (mode === 'delivery' && addr.trim().length < 5) return toast('اكتب عنوان التوصيل', true);
 
     const lines = Object.entries(state.cart).map(([key, q]) => {
@@ -596,16 +609,17 @@
       `الاسم: ${name}`,
       `الهاتف: ${phone}`,
       `الاستلام: ${mode === 'delivery' ? 'توصيل' : 'استلام من الفرع'}`,
-      mode === 'delivery' ? `العنوان: ${addr.trim()}` : `الفرع: ${branch}`,
+      `الفرع: ${branch}`,
+      mode === 'delivery' ? `العنوان: ${addr.trim()}` : '',
       note ? `ملاحظات: ${note}` : '',
       '',
       `الوقت: ${new Date().toLocaleString('ar-SY', { hour12: true })}`
     ].filter((l) => l !== '').join('\n');
 
-    const num = waNumber();
-    if (!num) return toast('رقم واتساب المطعم غير متوفر', true);
+    const num = branchPhone ? intlPhone(branchPhone) : waNumber();
+    if (!num) return toast('رقم واتساب الفرع غير متوفر', true);
     window.open(`https://wa.me/${num}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    toast('تم تجهيز طلبك على واتساب');
+    toast('تم تجهيز طلبك على واتساب ' + branch);
   }
 
   /* ---------------- toast ---------------- */

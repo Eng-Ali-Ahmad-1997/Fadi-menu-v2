@@ -350,11 +350,12 @@
   }
 
   /* ---------- view: menu ---------- */
-  function rowHtml(item, sectionKey) {
+  function rowHtml(item, sectionKey, crossFrom) {
     const img = images()[item.key];
     const tags = [];
     if (item.offer) tags.push('<span class="tag">عرض</span>');
-    if (item.offer && sectionKey && sectionKey !== offersKey()) tags.push('<span class="tag off">بالعروض</span>');
+    if (crossFrom) tags.push(`<span class="tag off">من: ${esc(sectionLabel(crossFrom))}</span>`);
+    else if (item.offer && sectionKey && sectionKey !== offersKey()) tags.push('<span class="tag off">بالعروض</span>');
     if (item.hidden) tags.push('<span class="tag hide">مخفي</span>');
 
     return `
@@ -376,12 +377,29 @@
         </div>
         <div class="row-actions">
           <button class="btn sm" type="button" data-edit="${esc(item.key)}">تعديل</button>
-          <button class="btn sm icon" type="button" data-dup="${esc(item.key)}" title="نسخ الصنف" aria-label="نسخ">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>
-          </button>
-          <button class="btn sm icon danger" type="button" data-del="${esc(item.key)}" title="حذف">✕</button>
+          ${crossFrom
+            ? `<button class="btn sm" type="button" data-unoffer="${esc(item.key)}" title="إزالة من العروض">إزالة</button>`
+            : `<button class="btn sm icon" type="button" data-dup="${esc(item.key)}" title="نسخ الصنف" aria-label="نسخ">
+                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"/></svg>
+               </button>
+               <button class="btn sm icon danger" type="button" data-del="${esc(item.key)}" title="حذف">✕</button>`}
         </div>
       </div>`;
+  }
+
+  function crossOfferRows(excludeKeys, q) {
+    const off = offersKey();
+    const out = [];
+    Object.keys(menu()).forEach((sk) => {
+      if (sk === off) return;
+      (menu()[sk].items || []).forEach((it) => {
+        if (!it.offer || it.hidden || excludeKeys.has(it.key)) return;
+        const hay = `${it.name || ''} ${it.name_en || ''}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        out.push({ item: it, from: sk });
+      });
+    });
+    return out;
   }
 
   function viewMenu() {
@@ -407,20 +425,23 @@
       const items = (menu()[sk].items || []).filter((it) =>
         !q || (it.name || '').toLowerCase().includes(q) || (it.name_en || '').toLowerCase().includes(q)
       );
-      if (q && !items.length) continue;
-      shown += items.length;
+      const isOffers = sk === offersKey();
+      const cross = isOffers ? crossOfferRows(new Set(items.map((i) => i.key)), q) : [];
+      if (q && !items.length && !cross.length) continue;
+      shown += items.length + cross.length;
       html += `
         <div class="panel">
           <div class="panel-head">
             <h2>${esc(sectionLabel(sk))}</h2>
-            <span class="count">${items.length} صنف</span>
+            <span class="count">${items.length + cross.length} صنف</span>
             <span class="spacer"></span>
             <button class="btn sm" type="button" data-add-in="${esc(sk)}">+ إضافة هنا</button>
           </div>
-          ${sk === offersKey() ? '<p class="hint">أي صنف تشغّل عليه «عرض» بيطلع هنا تلقائياً بالموقع — بلا حاجة تنقله.</p>' : ''}
+          ${isOffers ? `<p class="hint">أي صنف تشغّل عليه «عرض» بينضاف هنا تلقائياً — الأصناف المميزة من باقي الأقسام بتنعرض هون كمان.</p>` : ''}
           <div class="rows">
-            ${items.length ? items.map((it) => rowHtml(it, sk)).join('')
-              : '<div class="empty">ما في أصناف بهالقسم.</div>'}
+            ${items.map((it) => rowHtml(it, sk)).join('')}
+            ${cross.map((c) => rowHtml(c.item, sk, c.from)).join('')}
+            ${items.length + cross.length ? '' : '<div class="empty">ما في أصناف بهالقسم.</div>'}
           </div>
         </div>`;
     }
@@ -961,6 +982,13 @@
           markDirty(); render(); toast('تم نسخ الصنف', 'ok');
           return;
         }
+        if (btn.dataset.unoffer) {
+          const rec = itemById(btn.dataset.unoffer);
+          rec.item.offer = false;
+          markDirty(); render();
+          toast('انشال من العروض المميزة');
+          return;
+        }
         if (btn.id === 'addSectionBtn') return openSectionEditor(null);
         if (btn.dataset.editSec) return openSectionEditor(btn.dataset.editSec);
         if (btn.dataset.delSec) {
@@ -1000,6 +1028,7 @@
       if (t.dataset.offer) {
         itemById(t.dataset.offer).item.offer = t.checked;
         markDirty(); render();
+        toast(t.checked ? 'انضاف للعروض المميزة' : 'انشال من العروض المميزة');
       }
       if (t.dataset.hide) {
         itemById(t.dataset.hide).item.hidden = t.checked;

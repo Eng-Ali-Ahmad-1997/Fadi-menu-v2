@@ -19,7 +19,7 @@
           "desc_en": "",
           "price": 45000,
           "hidden": false,
-          "offer": true
+          "offer": false
         },
         {
           "key": "shw-ch-regular",
@@ -28,7 +28,7 @@
           "desc": "شاورما دجاج، بطاطا، مخلل، ثوم",
           "desc_en": "Chicken shawarma, fries, pickles, garlic",
           "price": 35000,
-          "offer": true,
+          "offer": false,
           "hidden": false
         },
         {
@@ -1146,7 +1146,7 @@
       "branch": "main",
       "path": "menu-data.json"
     },
-    "updated_ts": 1797514570,
+    "updated_ts": 1797516899,
     "section_images": {
       "offers": "img/cats/offers.jpg",
       "shawarma-chicken": "img/cats/shawarma-chicken.jpg",

@@ -511,7 +511,7 @@
       '<option value="" selected disabled>اختر الفرع…</option>',
       ...branches.map((b) => {
         const name = b.name_ar || b.name_en || '';
-        const ph = (b.phones || [])[0] || '';
+        const ph = b.order_phone || (b.phones || [])[0] || '';
         return `<option value="${esc(name)}" data-phone="${esc(ph)}">${esc(name)}${ph ? ' — ' + esc(ph) : ''}</option>`;
       })
     ].join('');

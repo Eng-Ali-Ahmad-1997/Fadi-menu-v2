@@ -1131,8 +1131,8 @@
       "whatsapp": "0964405087"
     },
     "hours": {
-      "open_morning": "11:00 صباحاً",
-      "close_evening": "12:00 ليلاً"
+      "open_morning": "8:00 صباحاً",
+      "close_evening": "4:00 صباحاً"
     },
     "display": {
       "show_nutrition": true
@@ -1142,11 +1142,11 @@
       "password_sha256": "c2184618209285af6fd0f79f80200480bc079f6f2bcf739ba35225c2029a9844"
     },
     "publish": {
-      "repo": "tomasloper266-svg/Fadi-menu",
+      "repo": "tomasloper266-svg/Fadi-menu-v2",
       "branch": "main",
       "path": "menu-data.json"
     },
-    "updated_ts": 1797516899,
+    "updated_ts": 1797551042,
     "section_images": {
       "offers": "img/cats/offers.jpg",
       "shawarma-chicken": "img/cats/shawarma-chicken.jpg",
@@ -1178,7 +1178,8 @@
           "0964405086",
           "0964405087",
           "0964405088"
-        ]
+        ],
+        "order_phone": "0964405087"
       },
       {
         "name_ar": "فرع مليحا",

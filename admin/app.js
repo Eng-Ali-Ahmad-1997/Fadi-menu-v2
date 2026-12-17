@@ -16,6 +16,7 @@
     data: null,
     dirty: false,
     uploads: {},
+    pendingDraft: null,
     view: 'menu',
     q: '',
     secFilter: '',
@@ -419,6 +420,20 @@
         </select>
         <button class="btn primary" type="button" id="addItemBtn">+ صنف جديد</button>
       </div>`;
+
+    if (state.pendingDraft) {
+      html += `
+        <div class="panel stale">
+          <div class="stale-row">
+            <div>
+              <b>في مسودة محفوظة من قبل آخر نشر</b>
+              <span class="muted tiny">النسخة المنشورة على GitHub أحدث — عرضنا النسخة المنشورة، والمسودة محفوظة لحتى تقرر.</span>
+            </div>
+            <button class="btn sm" type="button" data-draft="use">استخدم مسودتي</button>
+            <button class="btn sm ghost" type="button" data-draft="drop">تجاهلها</button>
+          </div>
+        </div>`;
+    }
 
     let shown = 0;
     for (const sk of sections) {
@@ -982,6 +997,22 @@
           markDirty(); render(); toast('تم نسخ الصنف', 'ok');
           return;
         }
+        if (btn.dataset.draft === 'use') {
+          state.data = state.pendingDraft.data;
+          state.uploads = state.pendingDraft.uploads || {};
+          state.pendingDraft = null;
+          state.dirty = true;
+          saveDraft(); render();
+          toast('تم تحميل مسودتك — راجع التغييرات قبل النشر');
+          return;
+        }
+        if (btn.dataset.draft === 'drop') {
+          state.pendingDraft = null;
+          localStorage.removeItem(LS.draft);
+          render();
+          toast('تم تجاهل المسودة القديمة');
+          return;
+        }
         if (btn.dataset.unoffer) {
           const rec = itemById(btn.dataset.unoffer);
           rec.item.offer = false;
@@ -1119,12 +1150,17 @@
       $('#pwToggle').textContent = p.type === 'password' ? 'إظهار' : 'إخفاء';
     };
 
-    /* draft */
+    /* draft: ما بنطبّق مسودة قديمة إذا في نسخة أحدث منشورة */
     let draft = null;
     try { draft = JSON.parse(localStorage.getItem(LS.draft) || 'null'); } catch (_) {}
     if (draft && draft.data && draft.data.menu) {
-      const sameAsRemote = JSON.stringify(draft.data) === JSON.stringify(state.data);
-      if (!sameAsRemote) {
+      const remoteTs = (state.data.settings && state.data.settings.updated_ts) || 0;
+      const draftTs = (draft.data.settings && draft.data.settings.updated_ts) || 0;
+      if (JSON.stringify(draft.data) === JSON.stringify(state.data)) {
+        localStorage.removeItem(LS.draft);
+      } else if (draftTs < remoteTs) {
+        state.pendingDraft = draft;
+      } else {
         state.data = draft.data;
         state.uploads = draft.uploads || {};
         state.dirty = true;

@@ -170,6 +170,9 @@ a{color:inherit}
 .row-actions{display:flex;gap:6px;justify-content:flex-end}
 .ver{margin-top:10px;font-size:10.5px;line-height:1.6;color:rgba(255,255,255,.42)}
 .ver b{color:rgba(255,255,255,.75)}
+.panel.stale{border-color:#e7c9a2;background:#fdf6ec}
+.stale-row{display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.stale-row>div{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}
 .hint{margin:0;padding:10px 16px;font-size:12px;color:var(--accent);background:var(--accent-soft);
   border-bottom:1px solid var(--line)}
 .empty{padding:38px 20px;text-align:center;color:var(--ink-soft)}

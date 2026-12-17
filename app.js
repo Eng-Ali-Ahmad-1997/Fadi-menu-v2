@@ -651,7 +651,7 @@
   /* ---------------- boot ---------------- */
   async function boot() {
     try {
-      const res = await fetch('menu-data.json', { cache: 'no-cache' });
+      const res = await fetch(`menu-data.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       state.data = await res.json();
     } catch (err) {

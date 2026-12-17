@@ -125,7 +125,7 @@
     const images = state.data.images || {};
     const cats = (state.data.settings && state.data.settings.section_images) || {};
 
-    state.sections = Object.keys(menu).map((key) => {
+    const sections = Object.keys(menu).map((key) => {
       const sec = menu[key] || {};
       const items = (sec.items || [])
         .filter((it) => it && !it.hidden && it.name)
@@ -137,7 +137,31 @@
         img: cats[key] || '',
         items
       };
-    }).filter((s) => s.items.length);
+    });
+
+    /* أي صنف عليه شارة «عرض» بينضاف لقسم العروض تلقائياً (بلا تكرار) */
+    const offersKey = state.data.settings && state.data.settings.offers_section
+      || (menu.offers ? 'offers' : null)
+      || (sections.find((s) => /عرض|عروض|offer/i.test(s.label)) || {}).key
+      || 'offers';
+
+    const flagged = sections
+      .filter((s) => s.key !== offersKey)
+      .reduce((acc, s) => acc.concat(s.items.filter((it) => it.offer)), []);
+
+    if (flagged.length) {
+      let target = sections.find((s) => s.key === offersKey);
+      if (!target) {
+        target = { key: offersKey, label: 'عروض مميزة', icon: '🔥', img: cats.offers || '', items: [] };
+        sections.unshift(target);
+      }
+      const seen = new Set(target.items.map((it) => it.key));
+      flagged.forEach((it) => {
+        if (!seen.has(it.key)) { seen.add(it.key); target.items.push(it); }
+      });
+    }
+
+    state.sections = sections.filter((s) => s.items.length);
 
     state.items.clear();
     state.sections.forEach((sec) => sec.items.forEach((it) => state.items.set(it.key, { item: it, section: sec })));
@@ -223,8 +247,11 @@
 
     if (q) {
       const hits = [];
+      const seenKeys = new Set();
       state.sections.forEach((sec) => sec.items.forEach((it) => {
+        if (seenKeys.has(it.key)) return;
         if (norm(it.name).includes(q) || norm(it.desc).includes(q) || norm(it.name_en).includes(q)) {
+          seenKeys.add(it.key);
           hits.push({ item: it, section: sec });
         }
       }));

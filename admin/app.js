@@ -131,6 +131,9 @@
     return null;
   };
   const sectionLabel = (key) => (menu()[key] && (menu()[key].label || menu()[key].label_en)) || key;
+  const offersKey = () => (settings().offers_section)
+    || (menu().offers ? 'offers' : Object.keys(menu()).find((k) => /عرض|عروض|offer/i.test(sectionLabel(k))))
+    || 'offers';
   const totalItems = () => Object.values(menu()).reduce((a, s) => a + (s.items || []).length, 0);
 
   function uniqueItemKey(base) {
@@ -351,6 +354,7 @@
     const img = images()[item.key];
     const tags = [];
     if (item.offer) tags.push('<span class="tag">عرض</span>');
+    if (item.offer && sectionKey && sectionKey !== offersKey()) tags.push('<span class="tag off">بالعروض</span>');
     if (item.hidden) tags.push('<span class="tag hide">مخفي</span>');
 
     return `
@@ -413,6 +417,7 @@
             <span class="spacer"></span>
             <button class="btn sm" type="button" data-add-in="${esc(sk)}">+ إضافة هنا</button>
           </div>
+          ${sk === offersKey() ? '<p class="hint">أي صنف تشغّل عليه «عرض» بيطلع هنا تلقائياً بالموقع — بلا حاجة تنقله.</p>' : ''}
           <div class="rows">
             ${items.length ? items.map((it) => rowHtml(it, sk)).join('')
               : '<div class="empty">ما في أصناف بهالقسم.</div>'}

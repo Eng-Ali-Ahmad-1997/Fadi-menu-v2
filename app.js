@@ -31,6 +31,15 @@
     .replace(/[\u064B-\u0652]/g, '')
     .trim();
 
+  function intlPhone(raw) {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d.startsWith('00')) d = d.slice(2);
+    if (d.startsWith('0')) d = '963' + d.slice(1);
+    else if (!d.startsWith('963')) d = '963' + d;
+    return d;
+  }
+
   function waNumber() {
     const raw = (state.data && state.data.settings.contact) || {};
     let d = String(raw.whatsapp || raw.phone || '').replace(/\D/g, '');
@@ -323,7 +332,13 @@
       ${hours.open_morning || hours.close_evening
         ? `<div class="hours">يومياً من ${esc(hours.open_morning || '')} حتى ${esc(hours.close_evening || '')}</div>` : ''}
       <div class="branches">
-        ${branches.map((b) => `<div><b>${esc(b.name_ar || b.name_en || '')}</b>${(b.phones || []).length ? ' — ' + b.phones.map(esc).join(' • ') : ''}</div>`).join('')}
+        ${branches.map((b) => `
+          <div class="branch">
+            <b>${esc(b.name_ar || b.name_en || '')}</b>
+            ${(b.phones || []).length
+              ? `<div class="phones">${b.phones.map((ph) => `<button class="phone" type="button" data-phone="${esc(ph)}" aria-label="اتصال أو واتساب ${esc(ph)}">${esc(ph)}</button>`).join('')}</div>`
+              : ''}
+          </div>`).join('')}
       </div>
       <div class="credit">${esc((st.restaurant && st.restaurant.name_ar) || 'مأكولات أطيب فادي')}</div>`;
   }
@@ -399,6 +414,28 @@
       addToCart(key, Number(qtyEl.textContent));
       closeSheet();
     });
+  }
+
+  function openPhoneSheet(phone) {
+    const intl = intlPhone(phone);
+    const pretty = esc(phone);
+    openSheet(`
+      <div class="sheet-grab"></div>
+      <div class="sheet-head"><h2>اتصال أو واتساب</h2><button class="x" type="button" data-close aria-label="إغلاق">✕</button></div>
+      <div class="sheet-body">
+        <div class="phone-big" dir="ltr">${pretty}</div>
+        <div class="phone-actions">
+          <a class="phone-act call" href="tel:+${esc(intl)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 3.5h2.2l1.6 4-2 1.4a11 11 0 0 0 5.3 5.3l1.4-2 4 1.6v2.2a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 4 6.2 2.5 2.5 0 0 1 6.5 3.5z"/></svg>
+            <span>اتصال</span>
+          </a>
+          <a class="phone-act wa" href="https://wa.me/${esc(intl)}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.4-.2-3 .8.8-2.9-.2-.4A8 8 0 0 1 12 4z"/></svg>
+            <span>واتساب</span>
+          </a>
+        </div>
+        <button class="phone-copy" type="button" data-copy="${esc(phone)}">نسخ الرقم</button>
+      </div>`);
   }
 
   function renderCartSheet() {
@@ -603,6 +640,10 @@
       else if (act === 'dec') setQty(key, (state.cart[key] || 0) - 1);
     });
 
+    $('#footer').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-phone]');
+      if (btn) openPhoneSheet(btn.dataset.phone);
+    });
     $('#cats').addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (chip) {
@@ -612,6 +653,20 @@
     });
 
     $('#sheet').addEventListener('click', (e) => {
+      const copy = e.target.closest('[data-copy]');
+      if (copy) {
+        const txt = copy.dataset.copy;
+        const done = () => toast('تم نسخ الرقم');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(() => toast('تعذّر النسخ', true));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (_) { toast('تعذّر النسخ', true); }
+          ta.remove();
+        }
+        return;
+      }
       if (e.target.closest('[data-close]')) return closeSheet();
       const act = e.target.closest('[data-cact]');
       if (!act) return;

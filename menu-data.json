@@ -4,38 +4,7 @@
       "label": "عروض مميزة",
       "label_en": "Special Offers",
       "icon": "🔥",
-      "items": [
-        {
-          "key": "offer-family-shawma",
-          "name": "وجبة عائلية شاورما",
-          "name_en": "Family Shawarma Meal",
-          "desc": "4 شاورما دجاج + 4 بطاطا + 4 مشروبات غازية",
-          "desc_en": "4 chicken shawarma + 4 fries + 4 soft drinks",
-          "price": 250000,
-          "offer": true,
-          "hidden": false
-        },
-        {
-          "key": "offer-broast-2",
-          "name": "وجبة بروستد شخصية",
-          "name_en": "Personal Broast Meal",
-          "desc": "4 قطع بروستد + بطاطا + مخلل + خبز",
-          "desc_en": "4 broast pieces + fries + pickles + bread",
-          "price": 85000,
-          "offer": true,
-          "hidden": false
-        },
-        {
-          "key": "offer-mix-grill",
-          "name": "عرض مشكل مشوي",
-          "name_en": "Mixed Grill Offer",
-          "desc": "شاورما لحمة + دجاج + بطاطا + مشروب",
-          "desc_en": "Meat & chicken shawarma + fries + drink",
-          "price": 120000,
-          "offer": true,
-          "hidden": false
-        }
-      ]
+      "items": []
     },
     "shawarma-chicken": {
       "label": "شاورما دجاج",
@@ -50,7 +19,7 @@
           "desc_en": "",
           "price": 45000,
           "hidden": false,
-          "offer": false
+          "offer": true
         },
         {
           "key": "shw-ch-regular",
@@ -59,7 +28,7 @@
           "desc": "شاورما دجاج، بطاطا، مخلل، ثوم",
           "desc_en": "Chicken shawarma, fries, pickles, garlic",
           "price": 35000,
-          "offer": false,
+          "offer": true,
           "hidden": false
         },
         {
@@ -1049,9 +1018,6 @@
     }
   },
   "images": {
-    "offer-family-shawma": "assets/items/r1-13.jpg",
-    "offer-broast-2": "assets/items/r1-14.jpg",
-    "offer-mix-grill": "assets/items/r1-15.jpg",
     "shw-ch-regular": "assets/items/r1-02.jpg",
     "shw-ch-arabi": "assets/items/r1-04.jpg",
     "shw-mt-regular": "assets/items/r1-08.jpg",
@@ -1180,7 +1146,7 @@
       "branch": "main",
       "path": "menu-data.json"
     },
-    "updated_ts": 1797514132,
+    "updated_ts": 1797514570,
     "section_images": {
       "offers": "img/cats/offers.jpg",
       "shawarma-chicken": "img/cats/shawarma-chicken.jpg",

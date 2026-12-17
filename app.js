@@ -194,13 +194,14 @@
 
     track.innerHTML = slides.map((s) => `
       <div class="slide" data-to="${esc(s.to)}">
-        <img src="${esc(s.img)}" alt="${esc(s.title)}" loading="eager">
+        <img class="lz" src="${esc(s.img)}" alt="${esc(s.title)}" loading="eager">
         <div class="slide-txt">
           <b>${esc(s.title)}</b>
           <span>${esc(s.sub)}</span>
           <em>${esc(s.tag)}</em>
         </div>
       </div>`).join('');
+    hydrateImages(track);
 
     dots.innerHTML = slides.map((_, i) => `<button class="dot${i === 0 ? ' on' : ''}" type="button" aria-label="شريحة ${i + 1}"></button>`).join('');
 
@@ -226,9 +227,10 @@
   function renderCats() {
     $('#cats').innerHTML = state.sections.map((s) => `
       <button class="chip${s.img ? '' : ' no-img'}" type="button" data-cat="${esc(s.key)}">
-        ${s.img ? `<img src="${esc(s.img)}" alt="" loading="lazy">` : ''}
+        ${s.img ? `<img class="lz" src="${esc(s.img)}" alt="" loading="lazy">` : ''}
         ${esc(s.label)}
       </button>`).join('');
+    hydrateImages($('#cats'));
   }
 
   /* ---------------- render: menu ---------------- */
@@ -237,8 +239,8 @@
       <article class="card" data-key="${esc(item.key)}">
         <button class="card-img" type="button" data-act="open" data-key="${esc(item.key)}" aria-label="${esc(item.name)}">
           ${item.img
-            ? `<img src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy" decoding="async">`
-            : `<img src="img/logo-512.png" alt="" loading="lazy" style="object-fit:contain;padding:24px;opacity:.5">`}
+            ? `<img class="lz" src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy" decoding="async">`
+            : `<img class="lz on" src="img/logo-512.png" alt="" loading="lazy" style="object-fit:contain;padding:24px;opacity:.5">`}
           ${item.offer ? '<span class="card-tag">عرض</span>' : ''}
         </button>
         <div class="card-body">
@@ -291,7 +293,27 @@
     spy();
   }
 
+  const loadedImgs = new Set();
+
+  function hydrateImages(root) {
+    const scope = root || document;
+    scope.querySelectorAll('img.lz').forEach((img) => {
+      if (img.dataset.hyd) return;
+      img.dataset.hyd = '1';
+      const show = () => {
+        img.classList.add('on');
+        loadedImgs.add(img.currentSrc || img.src);
+      };
+      if (loadedImgs.has(img.currentSrc || img.src) || (img.complete && img.naturalWidth > 0)) {
+        show();
+        return;
+      }
+      img.addEventListener('load', show, { once: true });
+    });
+  }
+
   function revealCards() {
+    hydrateImages();
     const cards = document.querySelectorAll('.card');
     if (!('IntersectionObserver' in window)) {
       cards.forEach((c) => c.classList.add('in'));
@@ -352,6 +374,7 @@
     lastFocus = document.activeElement;
     sheet.className = 'sheet' + (kind ? ' ' + kind : '');
     sheet.innerHTML = html;
+    hydrateImages(sheet);
     sheet.hidden = false;
     overlay.hidden = false;
     document.body.classList.add('no-scroll');
@@ -381,7 +404,7 @@
         <button class="x" type="button" data-close aria-label="إغلاق">&times;</button>
       </div>
       <div class="sheet-body">
-        <div class="p-img">${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}">` : ''}</div>
+        <div class="p-img">${it.img ? `<img class="lz" src="${esc(it.img)}" alt="${esc(it.name)}">` : ''}</div>
         <h3 class="p-name">${esc(it.name)}</h3>
         ${it.desc ? `<p class="p-desc">${esc(it.desc)}</p>` : ''}
         <div class="p-price">${money(it.price)}</div>

@@ -232,15 +232,27 @@ a{color:inherit}
   .burger{display:grid}
   .topbar{padding:12px 16px}
   .view{padding:16px 14px 90px}
-  .row{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"img main actions" "price toggles toggles";
-    row-gap:10px;padding:12px 14px}
-  .row .thumb{grid-area:img;width:48px;height:48px}
-  .row-main{grid-area:main}
+  .row{grid-template-columns:48px minmax(0,1fr) auto;
+    grid-template-areas:"img main actions" "img price toggles";
+    row-gap:8px;column-gap:10px;padding:12px 14px;align-items:center}
+  .row .thumb{grid-area:img;width:48px;height:48px;align-self:start}
+  .row-main{grid-area:main;align-self:start}
   .row-price{grid-area:price}
-  .row-toggles{grid-area:toggles;flex-direction:row;gap:14px;justify-content:flex-end}
-  .row-actions{grid-area:actions}
+  .row-price .input{width:112px;max-width:none;height:36px}
+  .row-toggles{grid-area:toggles;flex-direction:row;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+  .row-actions{grid-area:actions;align-self:start}
   .grid2{grid-template-columns:1fr}
   .top-actions .btn.ghost{display:none}
+}
+@media (max-width:720px){
+  .toolbar{gap:8px}
+  .toolbar .search{flex:1 1 100%}
+  .toolbar .select{flex:1 1 auto;max-width:none!important}
+  .toolbar .btn{flex:0 0 auto}
+  .srow{grid-template-columns:46px minmax(0,1fr);grid-template-areas:"img main" "img actions";row-gap:6px}
+  .srow .thumb{grid-area:img;width:46px;height:46px;align-self:start}
+  .srow .row-main{grid-area:main}
+  .srow-actions{grid-area:actions;justify-content:flex-start}
 }
 @media (max-width:420px){
   .side{width:86vw}

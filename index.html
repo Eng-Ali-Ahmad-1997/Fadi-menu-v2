@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8542c">
+<title>مأكولات أطيب فادي — المنيو</title>
+<meta name="description" content="منيو مأكولات أطيب فادي — شاورما، بروستد، وجبات، عصائر وحلويات. اطلب مباشرة عبر واتساب.">
+<link rel="icon" type="image/png" href="img/logo-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+<div class="app">
+
+  <header class="header" id="header">
+    <a class="brand" href="#top" aria-label="مأكولات أطيب فادي">
+      <span class="logo"><img src="img/logo-512.png" alt="شعار مأكولات أطيب فادي"></span>
+      <span class="brand-name">مأكولات أطيب فادي</span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="السلة">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="badge" id="cartBadge" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main" id="top">
+
+    <section class="banner" id="banner" aria-label="عروض">
+      <div class="banner-track" id="bannerTrack"></div>
+      <div class="banner-dots" id="bannerDots"></div>
+    </section>
+
+    <div class="search-wrap">
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="search" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث من هنا...">
+        <button type="button" id="searchClear" class="search-clear" hidden aria-label="مسح">&times;</button>
+      </div>
+    </div>
+
+    <nav class="cats" id="catsWrap" aria-label="الأقسام">
+      <div class="cats-track" id="cats"></div>
+    </nav>
+
+    <div class="menu" id="menu">
+      <div class="skel-grid">
+        <div class="skel-card"></div><div class="skel-card"></div>
+        <div class="skel-card"></div><div class="skel-card"></div>
+      </div>
+    </div>
+
+    <footer class="footer" id="footer"></footer>
+  </main>
+
+  <button class="fab" id="fab" type="button" hidden>
+    <span class="fab-icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span class="badge" id="fabCount">0</span>
+    </span>
+    <span class="fab-label">السلة</span>
+    <span class="fab-total" id="fabTotal"></span>
+  </button>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<noscript><p style="padding:2rem;text-align:center">يجب تفعيل JavaScript لعرض المنيو.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

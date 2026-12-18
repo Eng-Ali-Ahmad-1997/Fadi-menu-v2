@@ -13,8 +13,8 @@
       "items": [
         {
           "key": "سندويشة-شاورما-كبيرة-shaw",
-          "name": "سندويشة شاورما كبيرة",
-          "name_en": "Large Chicken Shawarma",
+          "name": "سندويشة شاورما دجاج - كبيرة",
+          "name_en": "Chicken Shawarma Sandwich - Large",
           "desc": "",
           "desc_en": "",
           "price": 45000,
@@ -23,8 +23,8 @@
         },
         {
           "key": "shw-ch-regular",
-          "name": "سندويشة شاورما وسط",
-          "name_en": "Regular Chicken Shawarma",
+          "name": "سندويشة شاورما دجاج - وسط",
+          "name_en": "Chicken Shawarma Sandwich - Regular",
           "desc": "شاورما دجاج، بطاطا، مخلل، ثوم",
           "desc_en": "Chicken shawarma, fries, pickles, garlic",
           "price": 35000,
@@ -33,12 +33,13 @@
         },
         {
           "key": "خرطوشة-shaw",
-          "name": "خرطوشة",
-          "name_en": "Kartosheh Shawarma",
+          "name": "خرطوشة شاورما دجاج",
+          "name_en": "Chicken Shawarma Kartosheh",
           "desc": "",
           "desc_en": "",
           "price": 45000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "shw-ch-arabi",
@@ -52,20 +53,92 @@
         },
         {
           "key": "شاورما-نص-كيلو-shaw",
-          "name": "شاورما نص كيلو",
-          "name_en": "Half-Kilo Shawarma",
-          "desc": "",
-          "desc_en": "",
-          "price": 90000,
-          "hidden": false
+          "name": "شاورما دجاج فرط 500 جرام",
+          "name_en": "Chicken Shawarma 500 g",
+          "desc": "شاورما دجاج فرط مع بطاطا وثوم",
+          "desc_en": "Shredded chicken shawarma with fries and garlic",
+          "price": 140000,
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "شاورما-ماريا-shaw",
-          "name": "شاورما ماريا",
-          "name_en": "Maria Shawarma",
+          "name": "ماريا شاورما دجاج",
+          "name_en": "Maria Chicken Shawarma",
           "desc": "",
           "desc_en": "",
-          "price": 45000,
+          "price": 50000,
+          "hidden": false,
+          "offer": false
+        },
+        {
+          "key": "shw-ch-fatael",
+          "name": "سندويشة فتائل",
+          "name_en": "Fatael Sandwich",
+          "desc": "شاورما دجاج مقطعة مع بطاطا وصوص",
+          "desc_en": "Shredded chicken shawarma with fries and sauce",
+          "price": 50000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "shw-ch-farat-200",
+          "name": "شاورما دجاج فرط 200 جرام",
+          "name_en": "Chicken Shawarma 200 g",
+          "desc": "شاورما دجاج فرط مع بطاطا وثوم",
+          "desc_en": "Shredded chicken shawarma with fries and garlic",
+          "price": 60000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "shw-ch-farat-250",
+          "name": "شاورما دجاج فرط 250 جرام",
+          "name_en": "Chicken Shawarma 250 g",
+          "desc": "",
+          "desc_en": "",
+          "price": 75000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "shw-ch-fatael-500",
+          "name": "فتائل 500 جرام",
+          "name_en": "Fatael 500 g",
+          "desc": "نصف كيلو فتائل شاورما دجاج",
+          "desc_en": "Half kilo of shredded chicken shawarma",
+          "price": 150000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "shw-ch-5-kartosheh",
+          "name": "وجبة 5 خراطيش دجاج",
+          "name_en": "5 Kartosheh Chicken Meal",
+          "desc": "خمس خراطيش شاورما دجاج مع بطاطا",
+          "desc_en": "Five chicken shawarma kartosheh with fries",
+          "price": 180000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "shw-ch-arabi-extra",
+          "name": "وجبة عربي إكسترا فتائل مطفاية",
+          "name_en": "Arabi Extra Fatael Meal",
+          "desc": "وجبة عربي مع فتائل مطفاية إكسترا",
+          "desc_en": "Arabi meal with extra grilled fatael",
+          "price": 65000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "shw-ch-arabi-fatael",
+          "name": "وجبة عربي فتائل مطفاية",
+          "name_en": "Arabi Fatael Meal",
+          "desc": "وجبة عربي شاورما دجاج مع فتائل مطفاية",
+          "desc_en": "Arabi chicken shawarma meal with grilled fatael",
+          "price": 55000,
+          "offer": false,
           "hidden": false
         }
       ]
@@ -77,17 +150,18 @@
       "items": [
         {
           "key": "سندويشة-شاورما-كبيرة-shaw-2",
-          "name": "سندويشة شاورما كبيرة",
-          "name_en": "Large Meat Shawarma",
+          "name": "سندويشة شاورما لحمة - كبيرة",
+          "name_en": "Meat Shawarma Sandwich - Large",
           "desc": "",
           "desc_en": "",
           "price": 60000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "shw-mt-regular",
-          "name": "سندويشة شاورما وسط",
-          "name_en": "Regular Meat Shawarma",
+          "name": "سندويشة شاورما لحمة - وسط",
+          "name_en": "Meat Shawarma Sandwich - Regular",
           "desc": "شاورما لحمة، بطاطا، طحينة",
           "desc_en": "Meat shawarma, fries, tahini",
           "price": 45000,
@@ -96,38 +170,72 @@
         },
         {
           "key": "خرطوشة-shaw-2",
-          "name": "خرطوشة",
-          "name_en": "Kartosheh Meat Shawarma",
+          "name": "خرطوشة شاورما لحمة",
+          "name_en": "Meat Shawarma Kartosheh",
           "desc": "",
           "desc_en": "",
           "price": 60000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "وجبة-عربي-shaw",
-          "name": "وجبة عربي",
-          "name_en": "Arabic Meat Shawarma Meal",
+          "name": "وجبة عربي شاورما لحمة",
+          "name_en": "Meat Shawarma Arabi Meal",
           "desc": "",
           "desc_en": "",
-          "price": 55000,
-          "hidden": false
+          "price": 60000,
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "شاورما-نص-كيلو-shaw-2",
-          "name": "شاورما نص كيلو",
-          "name_en": "Half-Kilo Meat Shawarma",
-          "desc": "",
-          "desc_en": "",
-          "price": 100000,
-          "hidden": false
+          "name": "شاورما لحمة فرط 500 جرام",
+          "name_en": "Meat Shawarma 500 g",
+          "desc": "شاورما لحمة فرط مع بطاطا وطحينة",
+          "desc_en": "Shredded meat shawarma with fries and tahini",
+          "price": 160000,
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "شاورما-ماريا-لحمة-shaw",
-          "name": "شاورما ماريا لحمة",
+          "name": "ماريا شاورما لحمة",
           "name_en": "Maria Meat Shawarma",
           "desc": "",
           "desc_en": "",
-          "price": 55000,
+          "price": 60000,
+          "hidden": false,
+          "offer": false
+        },
+        {
+          "key": "shw-mt-farat-200",
+          "name": "شاورما لحمة فرط 200 جرام",
+          "name_en": "Meat Shawarma 200 g",
+          "desc": "شاورما لحمة فرط مع بطاطا وطحينة",
+          "desc_en": "Shredded meat shawarma with fries and tahini",
+          "price": 70000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "shw-mt-farat-250",
+          "name": "شاورما لحمة فرط 250 جرام",
+          "name_en": "Meat Shawarma 250 g",
+          "desc": "",
+          "desc_en": "",
+          "price": 85000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "shw-mt-kartosheh-meal",
+          "name": "وجبة خراطيش شاورما لحمة",
+          "name_en": "Meat Shawarma Kartosheh Meal",
+          "desc": "خراطيش شاورما لحمة مع بطاطا ومشروب",
+          "desc_en": "Meat shawarma kartosheh with fries and drink",
+          "price": 200000,
+          "offer": false,
           "hidden": false
         }
       ]
@@ -143,14 +251,14 @@
           "name_en": "Grilled Chicken",
           "desc": "فروج مشوي مع بطاطا وثوم",
           "desc_en": "Grilled chicken with fries and garlic",
-          "price": 95000,
+          "price": 190000,
           "offer": false,
           "hidden": false
         },
         {
           "key": "broast-12",
           "name": "فروج بروستد",
-          "name_en": "Broast Chicken",
+          "name_en": "Broasted Chicken",
           "desc": "بروستد مقرمش مع بطاطا وثوم",
           "desc_en": "Crispy broast with fries and garlic",
           "price": 250000,
@@ -160,7 +268,7 @@
         {
           "key": "broast-16",
           "name": "فروج مسحب بالفرن",
-          "name_en": "Oven Roasted Chicken",
+          "name_en": "Oven Pulled Chicken",
           "desc": "فروج مسحب بالفرن مع بطاطا",
           "desc_en": "Oven roasted chicken with fries",
           "price": 280000,
@@ -173,17 +281,77 @@
           "name_en": "Half Grilled Chicken",
           "desc": "نصف فروج مشوي مع بطاطا وثوم",
           "desc_en": "Half grilled chicken with fries and garlic",
-          "price": 120000,
+          "price": 100000,
           "offer": false,
           "hidden": false
         },
         {
           "key": "broast-6",
           "name": "نصف فروج بروستد",
-          "name_en": "Half Broast Chicken",
+          "name_en": "Half Broasted Chicken",
           "desc": "نصف فروج بروستد مع بطاطا وثوم",
           "desc_en": "Half broast chicken with fries and garlic",
           "price": 130000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "br-fish-1kg",
+          "name": "سمك فيليه 1 كغ",
+          "name_en": "Fish Fillet 1 kg",
+          "desc": "كيلو سمك فيليه مقرمش مع بطاطا",
+          "desc_en": "One kilo of crispy fish fillet with fries",
+          "price": 180000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "br-fish-500",
+          "name": "سمك فيليه 500 جرام",
+          "name_en": "Fish Fillet 500 g",
+          "desc": "",
+          "desc_en": "",
+          "price": 95000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "br-wings-bbq-meal",
+          "name": "وجبة جناح باربكيو",
+          "name_en": "BBQ Wings Meal",
+          "desc": "جناحات دجاج بصوص باربكيو مع بطاطا",
+          "desc_en": "Chicken wings in BBQ sauce with fries",
+          "price": 85000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "br-wings-buffalo-meal",
+          "name": "وجبة جناح بوفالو",
+          "name_en": "Buffalo Wings Meal",
+          "desc": "جناحات دجاج حارة بصوص بوفالو مع بطاطا",
+          "desc_en": "Spicy buffalo wings with fries",
+          "price": 85000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "br-legs-grilled",
+          "name": "وجبة فخاذ مشوية",
+          "name_en": "Grilled Legs Meal",
+          "desc": "فخاذ دجاج مشوية مع بطاطا وصوص",
+          "desc_en": "Grilled chicken legs with fries and sauce",
+          "price": 95000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "br-legs-broast",
+          "name": "وجبة فخاذ وردة بروستد",
+          "name_en": "Broasted Legs Meal",
+          "desc": "فخاذ ووردة دجاج بروستد مع بطاطا",
+          "desc_en": "Broasted legs and thigh with fries",
+          "price": 95000,
           "offer": false,
           "hidden": false
         }
@@ -196,7 +364,7 @@
       "items": [
         {
           "key": "wsnd-escalope",
-          "name": "ساندوتش إسكالوب",
+          "name": "سندويشة اسكالوب",
           "name_en": "Escalope Sandwich",
           "desc": "اسكالوب دجاج مقرمش مع بطاطا وصوصات",
           "desc_en": "Crispy chicken escalope with fries and sauces",
@@ -206,7 +374,7 @@
         },
         {
           "key": "wsnd-crispy",
-          "name": "ساندوتش كرسبي",
+          "name": "سندويشة كريسبي",
           "name_en": "Crispy Sandwich",
           "desc": "دجاج كرسبي مع خس وصوص خاص",
           "desc_en": "Crispy chicken with lettuce and special sauce",
@@ -216,7 +384,7 @@
         },
         {
           "key": "wsnd-souprim",
-          "name": "ساندوتش سوبريم",
+          "name": "سندويشة سوبريم",
           "name_en": "Supreme Sandwich",
           "desc": "دجاج سوبريم مشوي مع جبنة",
           "desc_en": "Grilled supreme chicken with cheese",
@@ -226,7 +394,7 @@
         },
         {
           "key": "wsnd-fahita",
-          "name": "ساندوتش فاهيتا",
+          "name": "سندويشة فاهيتا",
           "name_en": "Fajita Sandwich",
           "desc": "دجاج فاهيتا مع خضار وصوصات",
           "desc_en": "Chicken fajita with vegetables and sauces",
@@ -236,26 +404,28 @@
         },
         {
           "key": "ساندوتش-دراجون-sand",
-          "name": "ساندوتش دراجون",
+          "name": "سندويشة دراجون",
           "name_en": "Dragon Sandwich",
           "desc": "",
           "desc_en": "",
           "price": 55000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "ساندوتش-ماجنوم-sand",
-          "name": "ساندوتش ماجنوم",
+          "name": "سندويشة ماغنوم",
           "name_en": "Magnum Sandwich",
           "desc": "",
           "desc_en": "",
           "price": 60000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "wsnd-znkr",
-          "name": "ساندوتش زنجر",
-          "name_en": "Zankar Sandwich",
+          "name": "سندويشة زنجر",
+          "name_en": "Zinger Sandwich",
           "desc": "دجاج بخبز زنكر مع صوصات",
           "desc_en": "Chicken in zankar bread with sauces",
           "price": 60000,
@@ -269,6 +439,66 @@
           "desc": "شيش طاووق مع ثوم ومخلل",
           "desc_en": "Shish tawook with garlic and pickles",
           "price": 50000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ws-mexican-chicken",
+          "name": "سندويشة دجاج مكسيكي",
+          "name_en": "Mexican Chicken Sandwich",
+          "desc": "دجاج مكسيكي حار مع خضار وصوص",
+          "desc_en": "Spicy Mexican chicken with vegetables and sauce",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ws-fish",
+          "name": "سندويشة سمك فيليه",
+          "name_en": "Fish Fillet Sandwich",
+          "desc": "سمك فيليه مقرمش مع صوص tartar",
+          "desc_en": "Crispy fish fillet with tartar sauce",
+          "price": 60000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ws-francisco",
+          "name": "سندويشة فرانشيسكو",
+          "name_en": "Francisco Sandwich",
+          "desc": "دجاج مشوي مع جبنة وصوص خاص",
+          "desc_en": "Grilled chicken with cheese and special sauce",
+          "price": 60000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ws-philly",
+          "name": "سندويشة فيلادلفيا",
+          "name_en": "Philadelphia Sandwich",
+          "desc": "شرائح لحمة مع جبنة ذائبة",
+          "desc_en": "Beef strips with melted cheese",
+          "price": 65000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ws-zinger-half",
+          "name": "زنجر - نصف كيلو",
+          "name_en": "Zinger - Half Kilo",
+          "desc": "نصف كيلو زنجر مقرمش مع بطاطا",
+          "desc_en": "Half kilo of crispy zinger with fries",
+          "price": 120000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ws-crispy-half",
+          "name": "كريسبي - نصف كيلو",
+          "name_en": "Crispy - Half Kilo",
+          "desc": "نصف كيلو كريسبي مع بطاطا وصوصات",
+          "desc_en": "Half kilo of crispy chicken with fries and sauces",
+          "price": 120000,
           "offer": false,
           "hidden": false
         }
@@ -291,8 +521,8 @@
         },
         {
           "key": "wmeal-znkr",
-          "name": "وجبة زنكر",
-          "name_en": "Zankar Meal",
+          "name": "وجبة زنجر",
+          "name_en": "Zinger Meal",
           "desc": "ساندويش زنكر مع بطاطا ومشروب",
           "desc_en": "Zankar sandwich with fries and drink",
           "price": 80000,
@@ -316,7 +546,8 @@
           "desc": "",
           "desc_en": "",
           "price": 90000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "wmeal-kast",
@@ -377,8 +608,8 @@
       "items": [
         {
           "key": "bch-classic",
-          "name": "برجر كلاسيك",
-          "name_en": "Classic Burger",
+          "name": "برجر دجاج كلاسيك",
+          "name_en": "Chicken Burger Classic",
           "desc": "دجاج مقرمش، خس، صوص خاص",
           "desc_en": "Crispy chicken, lettuce, house sauce",
           "price": 55000,
@@ -387,11 +618,32 @@
         },
         {
           "key": "برجر-كرانشي-burg",
-          "name": "برجر كرانشي",
-          "name_en": "Crunchy Burger",
+          "name": "برجر دجاج كرانشي",
+          "name_en": "Chrunchy Chicken Burger",
           "desc": "",
           "desc_en": "",
           "price": 60000,
+          "hidden": false,
+          "offer": false
+        },
+        {
+          "key": "bch-cheese",
+          "name": "برجر دجاج تشيز",
+          "name_en": "Chicken Cheese Burger",
+          "desc": "دجاج مقرمش مع جبنة شيدر وصوص",
+          "desc_en": "Crispy chicken with cheddar and sauce",
+          "price": 65000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "bch-fillet",
+          "name": "فيليه تشيكن برجر",
+          "name_en": "Chicken Fillet Burger",
+          "desc": "فيليه دجاج مقرمش مع خضار وصوص",
+          "desc_en": "Crispy chicken fillet with vegetables and sauce",
+          "price": 70000,
+          "offer": false,
           "hidden": false
         }
       ]
@@ -403,8 +655,8 @@
       "items": [
         {
           "key": "bmt-classic",
-          "name": "برجر كلاسيك",
-          "name_en": "Classic Burger",
+          "name": "برجر لحمة كلاسيك",
+          "name_en": "Beef Burger Classic",
           "desc": "لحم بقري، خس، طماطم، صوص خاص",
           "desc_en": "Beef patty, lettuce, tomato, house sauce",
           "price": 70000,
@@ -413,23 +665,565 @@
         },
         {
           "key": "برجر-مشروم-burg",
-          "name": "برجر مشروم",
-          "name_en": "Mushroom Burger",
+          "name": "برجر لحمة ماشروم صوص",
+          "name_en": "Beef Burger Mushroom Sauce",
           "desc": "",
           "desc_en": "",
           "price": 80000,
+          "hidden": false,
+          "offer": false
+        },
+        {
+          "key": "bmt-cheese",
+          "name": "برجر لحمة تشيز",
+          "name_en": "Beef Cheese Burger",
+          "desc": "لحم بقري مع جبنة شيدر وصوص خاص",
+          "desc_en": "Beef with cheddar cheese and special sauce",
+          "price": 80000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "bmt-steak",
+          "name": "سندويشة ستيك لحمة",
+          "name_en": "Beef Steak Sandwich",
+          "desc": "شرائح ستيك مع جبنة وصوص",
+          "desc_en": "Steak strips with cheese and sauce",
+          "price": 90000,
+          "offer": false,
+          "hidden": false
+        }
+      ]
+    },
+    "sides": {
+      "label": "البطاطا",
+      "label_en": "Fries & Sides",
+      "icon": "🍟",
+      "items": [
+        {
+          "key": "sd-fries-cheese",
+          "name": "سندويشة بطاطا تشيز",
+          "name_en": "Cheese Fries Sandwich",
+          "desc": "بطاطا مقلية مع صوص الجبنة بخبز طري",
+          "desc_en": "Fries with cheese sauce in soft bread",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "sd-fries-samoon",
+          "name": "سندويشة بطاطا سمون",
+          "name_en": "Samoon Fries Sandwich",
+          "desc": "بطاطا مقلية بخبز سمون مع صوصات",
+          "desc_en": "Fries in samoon bread with sauces",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "sd-fries-sayahi",
+          "name": "سندويشة بطاطا سياحي",
+          "name_en": "Sayahi Fries Sandwich",
+          "desc": "بطاطا مقلية مع ثوم وخضار",
+          "desc_en": "Fries with garlic and vegetables",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "sd-fries-plate",
+          "name": "صحن بطاطا",
+          "name_en": "Fries Plate",
+          "desc": "صحن بطاطا مقلية مقرمشة",
+          "desc_en": "Crispy french fries plate",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "sd-fries-box",
+          "name": "علبة بطاطا",
+          "name_en": "Fries Box",
+          "desc": "علبة بطاطا مقلية",
+          "desc_en": "Box of french fries",
+          "price": 20000,
+          "offer": false,
+          "hidden": false
+        }
+      ]
+    },
+    "pizza": {
+      "label": "المعجنات",
+      "label_en": "Pizza & Pastries",
+      "icon": "🍕",
+      "items": [
+        {
+          "key": "pz-margherita-sw",
+          "name": "بيتزا مارغريتا - ساندويتش",
+          "name_en": "Margherita Pizza - Sandwich",
+          "desc": "صلصة بندورة وموزاريلا وريحان",
+          "desc_en": "Tomato sauce, mozzarella and basil",
+          "price": 50000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-margherita-md",
+          "name": "بيتزا مارغريتا - وسط",
+          "name_en": "Margherita Pizza - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 80000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-margherita-lg",
+          "name": "بيتزا مارغريتا - عائلي",
+          "name_en": "Margherita Pizza - Family",
+          "desc": "",
+          "desc_en": "",
+          "price": 140000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-four-seasons-sw",
+          "name": "بيتزا الفصول الأربعة - ساندويتش",
+          "name_en": "Four Seasons Pizza - Sandwich",
+          "desc": "مشروم وزيتون وخضار وجبنة",
+          "desc_en": "Mushroom, olives, vegetables and cheese",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-four-seasons-md",
+          "name": "بيتزا الفصول الأربعة - وسط",
+          "name_en": "Four Seasons Pizza - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 85000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-four-seasons-lg",
+          "name": "بيتزا الفصول الأربعة - عائلي",
+          "name_en": "Four Seasons Pizza - Family",
+          "desc": "",
+          "desc_en": "",
+          "price": 150000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-ranch-sw",
+          "name": "بيتزا رانش - ساندويتش",
+          "name_en": "Ranch Pizza - Sandwich",
+          "desc": "دجاج مع صوص رانش وجبنة",
+          "desc_en": "Chicken with ranch sauce and cheese",
+          "price": 60000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-ranch-md",
+          "name": "بيتزا رانش - وسط",
+          "name_en": "Ranch Pizza - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 90000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-ranch-lg",
+          "name": "بيتزا رانش - عائلي",
+          "name_en": "Ranch Pizza - Family",
+          "desc": "",
+          "desc_en": "",
+          "price": 160000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-shawarma-chicken-sw",
+          "name": "بيتزا شاورما دجاج - ساندويتش",
+          "name_en": "Chicken Shawarma Pizza - Sandwich",
+          "desc": "شاورما دجاج مع جبنة وصوص خاص",
+          "desc_en": "Chicken shawarma with cheese and special sauce",
+          "price": 65000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-shawarma-chicken-md",
+          "name": "بيتزا شاورما دجاج - وسط",
+          "name_en": "Chicken Shawarma Pizza - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 95000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-shawarma-chicken-lg",
+          "name": "بيتزا شاورما دجاج - عائلي",
+          "name_en": "Chicken Shawarma Pizza - Family",
+          "desc": "",
+          "desc_en": "",
+          "price": 165000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-shawarma-meat-sw",
+          "name": "بيتزا شاورما لحمة - ساندويتش",
+          "name_en": "Meat Shawarma Pizza - Sandwich",
+          "desc": "شاورما لحمة مع جبنة وصوص خاص",
+          "desc_en": "Meat shawarma with cheese and special sauce",
+          "price": 70000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-shawarma-meat-md",
+          "name": "بيتزا شاورما لحمة - وسط",
+          "name_en": "Meat Shawarma Pizza - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 100000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-shawarma-meat-lg",
+          "name": "بيتزا شاورما لحمة - عائلي",
+          "name_en": "Meat Shawarma Pizza - Family",
+          "desc": "",
+          "desc_en": "",
+          "price": 175000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-mexican-sw",
+          "name": "بيتزا مكسيكي - ساندويتش",
+          "name_en": "Mexican Pizza - Sandwich",
+          "desc": "دجاج حار مع فلفل وصوص مكسيكي",
+          "desc_en": "Spicy chicken with peppers and Mexican sauce",
+          "price": 60000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-mexican-md",
+          "name": "بيتزا مكسيكي - وسط",
+          "name_en": "Mexican Pizza - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 95000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-mexican-lg",
+          "name": "بيتزا مكسيكي - عائلي",
+          "name_en": "Mexican Pizza - Family",
+          "desc": "",
+          "desc_en": "",
+          "price": 165000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-mixed-meat-md",
+          "name": "بيتزا ميكس لحوم - وسط",
+          "name_en": "Mixed Meat Pizza - Medium",
+          "desc": "خليط لحوم مع جبنة موزاريلا",
+          "desc_en": "Mixed meats with mozzarella",
+          "price": 105000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-mixed-meat-lg",
+          "name": "بيتزا ميكس لحوم - عائلي",
+          "name_en": "Mixed Meat Pizza - Family",
+          "desc": "",
+          "desc_en": "",
+          "price": 180000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-custom-md",
+          "name": "بيتزا حسب الطلب - وسط",
+          "name_en": "Custom Pizza - Medium",
+          "desc": "اختار مكوناتك المفضلة",
+          "desc_en": "Choose your favourite toppings",
+          "price": 90000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "pz-custom-lg",
+          "name": "بيتزا حسب الطلب - عائلي",
+          "name_en": "Custom Pizza - Family",
+          "desc": "",
+          "desc_en": "",
+          "price": 160000,
+          "offer": false,
+          "hidden": false
+        }
+      ]
+    },
+    "oriental-kitchen": {
+      "label": "المطبخ الشرقي",
+      "label_en": "Oriental Kitchen",
+      "icon": "🍲",
+      "items": [
+        {
+          "key": "ok-stuffed-eggplant",
+          "name": "بيتنجان محشي",
+          "name_en": "Stuffed Eggplant",
+          "desc": "باذنجان محشي بلحمة مفرومة بصلصة البندورة",
+          "desc_en": "Eggplant stuffed with minced meat in tomato sauce",
+          "price": 85000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-lamb-oil",
+          "name": "جدي بالزيت",
+          "name_en": "Lamb in Olive Oil",
+          "desc": "قطع لحم مطهوة بزيت الزيتون مع رز",
+          "desc_en": "Lamb pieces cooked in olive oil with rice",
+          "price": 95000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-rice-peas-meat",
+          "name": "رز ببزاليا - لحمة",
+          "name_en": "Rice with Peas & Meat",
+          "desc": "رز ببزاليا مع قطع لحم",
+          "desc_en": "Rice with peas and lamb pieces",
+          "price": 110000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-rice-fava-shank",
+          "name": "رز بفول موزات",
+          "name_en": "Rice with Fava Beans & Shank",
+          "desc": "رز بفول مع موزة لحم",
+          "desc_en": "Rice with fava beans and lamb shank",
+          "price": 115000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-shakriyeh",
+          "name": "شاكرية",
+          "name_en": "Shakriyeh",
+          "desc": "لحم مطبوخ بلبن مع رز",
+          "desc_en": "Lamb cooked in yogurt sauce with rice",
+          "price": 95000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-kebab-hindi",
+          "name": "كباب هندي",
+          "name_en": "Kebab Hindi",
+          "desc": "كباب لحمة بصلصة البندورة والصنوبر",
+          "desc_en": "Meat kebab in tomato sauce with pine nuts",
+          "price": 110000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-stuffed-zucchini",
+          "name": "كوسا محشي",
+          "name_en": "Stuffed Zucchini",
+          "desc": "كوسا محشي بلحمة مفرومة",
+          "desc_en": "Zucchini stuffed with minced meat",
+          "price": 85000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-lamb-tomato",
+          "name": "لحمة بالصحن بندورة - 1 كغ",
+          "name_en": "Lamb Plate with Tomato - 1 kg",
+          "desc": "كيلو لحم مطهو بصلصة البندورة",
+          "desc_en": "One kilo of lamb cooked in tomato sauce",
+          "price": 250000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-lamb-tahini",
+          "name": "لحمة بالصحن طحينة - 1 كغ",
+          "name_en": "Lamb Plate with Tahini - 1 kg",
+          "desc": "كيلو لحم مطهو بصلصة الطحينة",
+          "desc_en": "One kilo of lamb cooked in tahini sauce",
+          "price": 260000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-maqluba-chicken",
+          "name": "مقلوبة - دجاج",
+          "name_en": "Maqluba - Chicken",
+          "desc": "رز وباذنجان مقلوب مع دجاج",
+          "desc_en": "Upside-down rice with eggplant and chicken",
+          "price": 120000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-maqluba-meat",
+          "name": "مقلوبة - لحمة",
+          "name_en": "Maqluba - Meat",
+          "desc": "رز وباذنجان مقلوب مع لحم",
+          "desc_en": "Upside-down rice with eggplant and lamb",
+          "price": 140000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-stuffed-cabbage",
+          "name": "ملفوف محشي",
+          "name_en": "Stuffed Cabbage",
+          "desc": "ملفوف محشي بالرز واللحمة",
+          "desc_en": "Cabbage rolls stuffed with rice and meat",
+          "price": 80000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-molokhia-chicken",
+          "name": "ملوخية دجاج",
+          "name_en": "Molokhia - Chicken",
+          "desc": "ملوخية خضراء مع دجاج ورز",
+          "desc_en": "Green molokhia with chicken and rice",
+          "price": 100000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-molokhia-meat",
+          "name": "ملوخية لحمة",
+          "name_en": "Molokhia - Meat",
+          "desc": "ملوخية خضراء مع لحم ورز",
+          "desc_en": "Green molokhia with lamb and rice",
+          "price": 120000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-mandi-chicken",
+          "name": "مندي - دجاج",
+          "name_en": "Mandi - Chicken",
+          "desc": "دجاج مندي مشوي مع رز بخاري",
+          "desc_en": "Smoked chicken mandi with bukhari rice",
+          "price": 130000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-mandi-meat",
+          "name": "مندي - لحمة",
+          "name_en": "Mandi - Meat",
+          "desc": "لحم مندي مع رز بخاري",
+          "desc_en": "Lamb mandi with bukhari rice",
+          "price": 150000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-mansaf-biryani-chicken",
+          "name": "منسف برياني دجاج",
+          "name_en": "Mansaf Biryani - Chicken",
+          "desc": "رز برياني مع دجاج ولبن",
+          "desc_en": "Biryani rice with chicken and jameed sauce",
+          "price": 125000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-mansaf-biryani-meat",
+          "name": "منسف برياني لحمة",
+          "name_en": "Mansaf Biryani - Meat",
+          "desc": "رز برياني مع لحم ولبن",
+          "desc_en": "Biryani rice with lamb and jameed sauce",
+          "price": 145000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-mansaf-freekeh-chicken",
+          "name": "منسف فريكة دجاج",
+          "name_en": "Mansaf Freekeh - Chicken",
+          "desc": "فريكة مع دجاج ولبن",
+          "desc_en": "Freekeh with chicken and jameed sauce",
+          "price": 125000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-mansaf-freekeh-meat",
+          "name": "منسف فريكة لحمة",
+          "name_en": "Mansaf Freekeh - Meat",
+          "desc": "فريكة مع لحم ولبن",
+          "desc_en": "Freekeh with lamb and jameed sauce",
+          "price": 145000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-mansaf-kabsa-chicken",
+          "name": "منسف كبسة دجاج",
+          "name_en": "Mansaf Kabsa - Chicken",
+          "desc": "كبسة دجاج مع لبن ومكسرات",
+          "desc_en": "Chicken kabsa with jameed and nuts",
+          "price": 125000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-mansaf-kabsa-meat",
+          "name": "منسف كبسة لحمة",
+          "name_en": "Mansaf Kabsa - Meat",
+          "desc": "كبسة لحم مع لبن ومكسرات",
+          "desc_en": "Lamb kabsa with jameed and nuts",
+          "price": 145000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ok-grape-leaves",
+          "name": "ورق عنب",
+          "name_en": "Stuffed Grape Leaves",
+          "desc": "ورق عنب محشي بالرز واللحمة",
+          "desc_en": "Grape leaves stuffed with rice and meat",
+          "price": 80000,
+          "offer": false,
           "hidden": false
         }
       ]
     },
     "oriental-meals": {
-      "label": "الوجبات الشرقية",
-      "label_en": "Oriental Meals",
+      "label": "وجبات الرز",
+      "label_en": "Rice Meals",
       "icon": "🍛",
       "items": [
         {
           "key": "or-mashwi-rz",
-          "name": "نصف فروج مشوي مع رز",
+          "name": "نصف مشوي مع رز",
           "name_en": "Half Grilled Chicken with Rice",
           "desc": "نصف فروج مشوي مع رز وصلصة",
           "desc_en": "Half grilled chicken with rice and sauce",
@@ -439,8 +1233,8 @@
         },
         {
           "key": "or-broast-rz",
-          "name": "نصف فروج بروستد مع رز",
-          "name_en": "Half Broast Chicken with Rice",
+          "name": "نصف بروستد مع رز",
+          "name_en": "Half Broasted Chicken with Rice",
           "desc": "نصف فروج بروستد مع رز وصلصة",
           "desc_en": "Half broast chicken with rice and sauce",
           "price": 160000,
@@ -459,11 +1253,11 @@
         },
         {
           "key": "or-shawma-rz",
-          "name": "وجبة شاورما مع رز دجاج",
+          "name": "وجبة شاورما دجاج مع رز",
           "name_en": "Chicken Shawarma Meal with Rice",
           "desc": "شاورما دجاج مع رز وصلصة",
           "desc_en": "Chicken shawarma with rice and sauce",
-          "price": 120000,
+          "price": 140000,
           "offer": false,
           "hidden": false
         },
@@ -474,6 +1268,76 @@
           "desc": "شاورما لحمة مع رز وصلصة",
           "desc_en": "Meat shawarma with rice and sauce",
           "price": 160000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "rz-fatteh-chicken",
+          "name": "فتة شاورما دجاج",
+          "name_en": "Chicken Shawarma Fatteh",
+          "desc": "فتة خبز مع شاورما دجاج ولبن",
+          "desc_en": "Bread fatteh with chicken shawarma and yogurt",
+          "price": 130000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "rz-fatteh-meat",
+          "name": "فتة شاورما لحمة",
+          "name_en": "Meat Shawarma Fatteh",
+          "desc": "فتة خبز مع شاورما لحمة ولبن",
+          "desc_en": "Bread fatteh with meat shawarma and yogurt",
+          "price": 150000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "rz-mansaf-shawarma-chicken",
+          "name": "منسف شاورما دجاج",
+          "name_en": "Chicken Shawarma Mansaf",
+          "desc": "رز منسف مع شاورما دجاج ولبن",
+          "desc_en": "Mansaf rice with chicken shawarma and jameed",
+          "price": 140000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "rz-mansaf-shawarma-meat",
+          "name": "منسف شاورما لحمة",
+          "name_en": "Meat Shawarma Mansaf",
+          "desc": "رز منسف مع شاورما لحمة ولبن",
+          "desc_en": "Mansaf rice with meat shawarma and jameed",
+          "price": 160000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "rz-mansaf-broast",
+          "name": "منسف فروج بروستد",
+          "name_en": "Broasted Chicken Mansaf",
+          "desc": "رز منسف مع فروج بروستد",
+          "desc_en": "Mansaf rice with broasted chicken",
+          "price": 170000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "rz-mansaf-grilled",
+          "name": "منسف فروج مشوي",
+          "name_en": "Grilled Chicken Mansaf",
+          "desc": "رز منسف مع فروج مشوي",
+          "desc_en": "Mansaf rice with grilled chicken",
+          "price": 165000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "rz-rizo-crispy",
+          "name": "وجبة ريزو دجاج كريسبي",
+          "name_en": "Rizo Crispy Chicken Meal",
+          "desc": "رز ريزو مع دجاج كريسبي وصوص",
+          "desc_en": "Rizo rice with crispy chicken and sauce",
+          "price": 135000,
           "offer": false,
           "hidden": false
         }
@@ -496,17 +1360,18 @@
         },
         {
           "key": "يالنجي-appe",
-          "name": "يالنجي",
-          "name_en": "Yalanchi (Stuffed Grape Leaves)",
+          "name": "يالانجي",
+          "name_en": "Yalanchi (Stuffed Vine Leaves)",
           "desc": "",
           "desc_en": "",
           "price": 30000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "ap-homs",
-          "name": "حمص بطحينة",
-          "name_en": "Hummus with Tahini",
+          "name": "حمص",
+          "name_en": "Hummus",
           "desc": "حمص مع طحينة وزيت زيتون",
           "desc_en": "Hummus with tahini and olive oil",
           "price": 25000,
@@ -525,8 +1390,8 @@
         },
         {
           "key": "ap-mkababat",
-          "name": "براك بلحمة",
-          "name_en": "Meat Pastries",
+          "name": "برك لحمة",
+          "name_en": "Meat Barak",
           "desc": "معجنات باللحمة المفرومة",
           "desc_en": "Pastries with minced meat",
           "price": 35000,
@@ -535,8 +1400,8 @@
         },
         {
           "key": "ap-jibneh",
-          "name": "براك بجبنة",
-          "name_en": "Cheese Pastries",
+          "name": "برك جبنة",
+          "name_en": "Cheese Barak",
           "desc": "معجنات بالجبنة",
           "desc_en": "Pastries with cheese",
           "price": 30000,
@@ -552,6 +1417,186 @@
           "price": 60000,
           "offer": false,
           "hidden": false
+        },
+        {
+          "key": "ap-awzi-sarar",
+          "name": "أوزي - صرر",
+          "name_en": "Awzi Sarar",
+          "desc": "معجنات صغيرة محشية بالجبنة",
+          "desc_en": "Small pastries stuffed with cheese",
+          "price": 40000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-basha",
+          "name": "باشا وعساكرو",
+          "name_en": "Pasha wa Asakro",
+          "desc": "معجنات باللحمة المفرومة",
+          "desc_en": "Pastries with minced meat",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-tabbouleh",
+          "name": "تبولة",
+          "name_en": "Tabbouleh",
+          "desc": "بقدونس وبرغل وبندورة وليمون",
+          "desc_en": "Parsley, bulgur, tomato and lemon",
+          "price": 25000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-harak",
+          "name": "حراق أصبعه",
+          "name_en": "Harak Asbaa",
+          "desc": "معجنات باللحمة الحارة",
+          "desc_en": "Spicy meat pastries",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-dakos",
+          "name": "دقوس",
+          "name_en": "Dakos",
+          "desc": "بندورة وفلفل حار وثوم",
+          "desc_en": "Tomato, chili and garlic dip",
+          "price": 25000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-jarjeer",
+          "name": "سلطة جرجير",
+          "name_en": "Arugula Salad",
+          "desc": "جرجير مع بندورة وليمون",
+          "desc_en": "Arugula with tomato and lemon",
+          "price": 25000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-coleslaw",
+          "name": "سلطة كول سلو",
+          "name_en": "Coleslaw",
+          "desc": "ملفوف وجزر مع صوص كريمي",
+          "desc_en": "Cabbage and carrot with creamy sauce",
+          "price": 25000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-shish-barak",
+          "name": "شيش برك",
+          "name_en": "Shish Barak",
+          "desc": "معجنات صغيرة بلحمة بلبن",
+          "desc_en": "Small meat dumplings in yogurt sauce",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-fattoush",
+          "name": "فتوش",
+          "name_en": "Fattoush",
+          "desc": "خضار طازجة مع خبز محمص ودبس رمان",
+          "desc_en": "Fresh vegetables with toasted bread and pomegranate molasses",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-kibbeh-labanieh",
+          "name": "كبة لبنية",
+          "name_en": "Kibbeh Labanieh",
+          "desc": "كبة مطبوخة بلبن مع رز",
+          "desc_en": "Kibbeh cooked in yogurt sauce with rice",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-kibbeh-grilled",
+          "name": "كبة مشوية",
+          "name_en": "Grilled Kibbeh",
+          "desc": "كبة مشوية على الفحم",
+          "desc_en": "Charcoal grilled kibbeh",
+          "price": 40000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-lasagna-chicken",
+          "name": "لازانيا دجاج",
+          "name_en": "Chicken Lasagna",
+          "desc": "لازانيا بالدجاج والجبنة",
+          "desc_en": "Lasagna with chicken and cheese",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-lasagna-meat",
+          "name": "لازانيا لحمة",
+          "name_en": "Meat Lasagna",
+          "desc": "لازانيا باللحمة المفرومة والجبنة",
+          "desc_en": "Lasagna with minced meat and cheese",
+          "price": 60000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-muhammara",
+          "name": "محمرة",
+          "name_en": "Muhammara",
+          "desc": "فلفل أحمر وجوز ودبس رمان",
+          "desc_en": "Red pepper, walnut and pomegranate molasses",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-musakhan-roll",
+          "name": "مسخن رول",
+          "name_en": "Musakhan Roll",
+          "desc": "رول مسخن دجاج مع بصل وصنوبر",
+          "desc_en": "Musakhan chicken roll with onion and pine nuts",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-musakhan-roll-cheese",
+          "name": "مسخن رول جبنة",
+          "name_en": "Musakhan Roll with Cheese",
+          "desc": "رول مسخن دجاج مع جبنة",
+          "desc_en": "Musakhan chicken roll with cheese",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-musakhan-roll-meat",
+          "name": "مسخن رول لحمة",
+          "name_en": "Musakhan Roll with Meat",
+          "desc": "رول مسخن لحمة مع بصل وصنور",
+          "desc_en": "Musakhan meat roll with onion and pine nuts",
+          "price": 60000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ap-mozzarella-sticks",
+          "name": "موزاريلا ستيكس",
+          "name_en": "Mozzarella Sticks",
+          "desc": "أصابع موزاريلا مقرمشة مع صوص",
+          "desc_en": "Crispy mozzarella sticks with sauce",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
         }
       ]
     },
@@ -563,7 +1608,7 @@
         {
           "key": "cd-cola",
           "name": "كولا عائلي",
-          "name_en": "Family Cola",
+          "name_en": "Cola - Family",
           "desc": "قنينة كولا عائلية باردة",
           "desc_en": "Cold family-size cola bottle",
           "price": 30000,
@@ -572,19 +1617,20 @@
         },
         {
           "key": "كولا-لتر-cold",
-          "name": "كولا لتر",
-          "name_en": "Cola Liter",
+          "name": "كولا 1 لتر",
+          "name_en": "Cola 1 L",
           "desc": "",
           "desc_en": "",
           "price": 25000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "cd-tanta",
-          "name": "كولا تنك",
-          "name_en": "Cola Tank",
-          "desc": "قنينة كولا كبيرة",
-          "desc_en": "Large cola bottle",
+          "name": "كولا 330 ملم",
+          "name_en": "Cola 330 ml",
+          "desc": "علبة كولا 330 ملم",
+          "desc_en": "Cola can 330 ml",
           "price": 20000,
           "offer": false,
           "hidden": false
@@ -601,11 +1647,41 @@
         },
         {
           "key": "cd-may",
-          "name": "ماء",
-          "name_en": "Water",
-          "desc": "قنينة ماء باردة",
-          "desc_en": "Cold water bottle",
+          "name": "ماء صغيرة",
+          "name_en": "Water - Small",
+          "desc": "قنينة ماء صغيرة",
+          "desc_en": "Small water bottle",
           "price": 5000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "cd-cola-250",
+          "name": "كولا 250 ملم",
+          "name_en": "Cola 250 ml",
+          "desc": "علبة كولا صغيرة",
+          "desc_en": "Small cola can",
+          "price": 15000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "cd-water-lg",
+          "name": "ماء كبيرة",
+          "name_en": "Water - Large",
+          "desc": "قنينة ماء كبيرة",
+          "desc_en": "Large water bottle",
+          "price": 10000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "cd-fadi-juice",
+          "name": "عصائر أطيب فادي",
+          "name_en": "Fadi Juice Bottle",
+          "desc": "عصير طبيعي معبأ من إنتاج أطيب فادي",
+          "desc_en": "Natural bottled juice by Fadi",
+          "price": 25000,
           "offer": false,
           "hidden": false
         }
@@ -705,6 +1781,387 @@
           "price": 35000,
           "offer": false,
           "hidden": false
+        },
+        {
+          "key": "fj-avocado-1l",
+          "name": "عصير أفوكادو 1 ليتر",
+          "name_en": "Avocado Juice 1 L",
+          "desc": "",
+          "desc_en": "",
+          "price": 60000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-avocado-15l",
+          "name": "عصير أفوكادو 1.5 ليتر",
+          "name_en": "Avocado Juice 1.5 L",
+          "desc": "",
+          "desc_en": "",
+          "price": 80000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-avocado-lg",
+          "name": "عصير أفوكادو كبير",
+          "name_en": "Avocado Juice - Large",
+          "desc": "",
+          "desc_en": "",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-avocado-md",
+          "name": "عصير أفوكادو وسط",
+          "name_en": "Avocado Juice - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-fresh-1l",
+          "name": "عصير فريش 1 ليتر",
+          "name_en": "Fresh Juice 1 L",
+          "desc": "عصير فريش طبيعي بحسب الموسم",
+          "desc_en": "Seasonal fresh juice",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-fresh-15l",
+          "name": "عصير فريش 1.5 ليتر",
+          "name_en": "Fresh Juice 1.5 L",
+          "desc": "",
+          "desc_en": "",
+          "price": 75000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-fresh-lg",
+          "name": "عصير فريش كبير",
+          "name_en": "Fresh Juice - Large",
+          "desc": "",
+          "desc_en": "",
+          "price": 40000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-fresh-md",
+          "name": "عصير فريش وسط",
+          "name_en": "Fresh Juice - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-mix-lg",
+          "name": "عصير ميكس كبير",
+          "name_en": "Mix Juice - Large",
+          "desc": "خليط فواكه طازجة",
+          "desc_en": "Fresh fruit mix",
+          "price": 40000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fj-mix-md",
+          "name": "عصير ميكس وسط",
+          "name_en": "Mix Juice - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        }
+      ]
+    },
+    "cocktails": {
+      "label": "الكوكتيلات",
+      "label_en": "Cocktails",
+      "icon": "🥤",
+      "items": [
+        {
+          "key": "ck-banana-1l",
+          "name": "كوكتيل موز وحليب 1 ليتر",
+          "name_en": "Banana Milk Cocktail 1 L",
+          "desc": "",
+          "desc_en": "",
+          "price": 50000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ck-banana-15l",
+          "name": "كوكتيل موز وحليب 1.5 ليتر",
+          "name_en": "Banana Milk Cocktail 1.5 L",
+          "desc": "",
+          "desc_en": "",
+          "price": 70000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ck-banana-lg",
+          "name": "كوكتيل موز وحليب كبير",
+          "name_en": "Banana Milk Cocktail - Large",
+          "desc": "",
+          "desc_en": "",
+          "price": 40000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ck-banana-md",
+          "name": "كوكتيل موز وحليب وسط",
+          "name_en": "Banana Milk Cocktail - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ck-choco-lg",
+          "name": "كوكتيل موز وحليب وشوكولا كبير",
+          "name_en": "Banana Chocolate Cocktail - Large",
+          "desc": "",
+          "desc_en": "",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ck-choco-md",
+          "name": "كوكتيل موز وحليب وشوكولا وسط",
+          "name_en": "Banana Chocolate Cocktail - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ck-berry-lg",
+          "name": "كوكتيل موز وحليب وفريز كبير",
+          "name_en": "Banana Berry Cocktail - Large",
+          "desc": "",
+          "desc_en": "",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "ck-berry-md",
+          "name": "كوكتيل موز وحليب وفريز وسط",
+          "name_en": "Banana Berry Cocktail - Medium",
+          "desc": "",
+          "desc_en": "",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        }
+      ]
+    },
+    "milkshakes": {
+      "label": "الموز وحليب",
+      "label_en": "Milkshakes",
+      "icon": "🥛",
+      "items": [
+        {
+          "key": "mk-tibee",
+          "name": "موز وحليب",
+          "name_en": "Banana Milkshake",
+          "desc": "موز طازج مع حليب",
+          "desc_en": "Fresh banana with milk",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "mk-frez",
+          "name": "موز وحليب فريز",
+          "name_en": "Strawberry Banana Milkshake",
+          "desc": "فرز طازج مع حليب",
+          "desc_en": "Fresh cherries with milk",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "mk-choco",
+          "name": "موز وحليب وشوكولا",
+          "name_en": "Chocolate Banana Milkshake",
+          "desc": "شوكولاتة مع حليب وموز",
+          "desc_en": "Chocolate with milk and banana",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "mk-manj",
+          "name": "موز وحليب ومانجا",
+          "name_en": "Mango Banana Milkshake",
+          "desc": "مانجا طازجة مع حليب",
+          "desc_en": "Fresh mango with milk",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "mk-oreo",
+          "name": "ميلك شيك أوريو",
+          "name_en": "Oreo Milkshake",
+          "desc": "ميلك شيك أوريو مع كريمة",
+          "desc_en": "Oreo milkshake with cream",
+          "price": 40000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "mk-choco-shake",
+          "name": "ميلك شيك شوكولا",
+          "name_en": "Chocolate Milkshake",
+          "desc": "ميلك شيك شوكولا غني",
+          "desc_en": "Rich chocolate milkshake",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "mk-vanilla",
+          "name": "ميلك شيك فانيليا",
+          "name_en": "Vanilla Milkshake",
+          "desc": "ميلك شيك فانيليا كريمي",
+          "desc_en": "Creamy vanilla milkshake",
+          "price": 30000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "mk-frez-shake",
+          "name": "ميلك شيك فريز",
+          "name_en": "Strawberry Milkshake",
+          "desc": "ميلك شيك فريز طازج",
+          "desc_en": "Fresh strawberry milkshake",
+          "price": 35000,
+          "offer": false,
+          "hidden": false
+        }
+      ]
+    },
+    "ashta": {
+      "label": "الأشاطي",
+      "label_en": "Ashta Specials",
+      "icon": "🍯",
+      "items": [
+        {
+          "key": "as-mhataba",
+          "name": "موز وحليب قشطة وعسل",
+          "name_en": "Banana with Cream and Honey",
+          "desc": "موز مع أشطة وعسل",
+          "desc_en": "Banana with ashta cream and honey",
+          "price": 40000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-ibrahim",
+          "name": "إمبراطور",
+          "name_en": "Emperor Special",
+          "desc": "أشطة مع عسل ومكسرات",
+          "desc_en": "Ashta with honey and nuts",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-sibashal",
+          "name": "إمبراطور سبيشال",
+          "name_en": "Emperor Deluxe",
+          "desc": "أشطة مع قشطة وعسل",
+          "desc_en": "Ashta with cream and honey",
+          "price": 50000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-amkdad",
+          "name": "أفوكادو قشطة وعسل",
+          "name_en": "Avocado with Cream and Honey",
+          "desc": "أشطة طازجة مع عسل",
+          "desc_en": "Fresh ashta with honey",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-sibashal2",
+          "name": "أفوكادو سبيشال",
+          "name_en": "Special Avocado",
+          "desc": "أفوكادو مع أشطة وعسل ومكسرات",
+          "desc_en": "Avocado with ashta, honey and nuts",
+          "price": 50000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-banana-choco",
+          "name": "أشاطي موز وحليب وشوكولا",
+          "name_en": "Banana Chocolate Ashta",
+          "desc": "",
+          "desc_en": "",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-banana-berry",
+          "name": "أشاطي موز وحليب وفريز",
+          "name_en": "Banana Berry Ashta",
+          "desc": "",
+          "desc_en": "",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-emperor-berry",
+          "name": "امبراطور موز وحليب وفريز",
+          "name_en": "Emperor Banana Berry",
+          "desc": "",
+          "desc_en": "",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-emperor-choco",
+          "name": "امبراطور موز وحليب وشوكولا",
+          "name_en": "Emperor Banana Chocolate",
+          "desc": "",
+          "desc_en": "",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "as-emperor-nuts",
+          "name": "امبراطور موز وحليب ومكسرات",
+          "name_en": "Emperor Banana Nuts",
+          "desc": "",
+          "desc_en": "",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
         }
       ]
     },
@@ -725,8 +2182,8 @@
         },
         {
           "key": "fs-karash",
-          "name": "سلطة فواكه كرانش",
-          "name_en": "Crunch Fruit Salad",
+          "name": "سلطة فواكه كرانشي",
+          "name_en": "Crunchy Fruit Salad",
           "desc": "فواكه طازجة مع كريمة كراش",
           "desc_en": "Fresh fruits with cream",
           "price": 40000,
@@ -750,6 +2207,26 @@
           "desc": "فواكه طازجة مع لوتس",
           "desc_en": "Fresh fruits with Lotus spread",
           "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fs-fadi",
+          "name": "سلطة فواكه - أطيب فادي",
+          "name_en": "Fruit Salad - Fadi Special",
+          "desc": "فواكه طازجة مع كريمة ومكسرات",
+          "desc_en": "Fresh fruits with cream and nuts",
+          "price": 50000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "fs-family",
+          "name": "سلطة فواكه - عائلي",
+          "name_en": "Fruit Salad - Family",
+          "desc": "صحن فواكه عائلي كبير",
+          "desc_en": "Large family fruit platter",
+          "price": 90000,
           "offer": false,
           "hidden": false
         }
@@ -787,7 +2264,8 @@
           "desc": "",
           "desc_en": "",
           "price": 35000,
-          "hidden": false
+          "hidden": false,
+          "offer": false
         },
         {
           "key": "cr-foushikini",
@@ -796,6 +2274,46 @@
           "desc": "كريب مع كريمة فستق",
           "desc_en": "Crêpe with pistachio cream",
           "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "cr-happiness",
+          "name": "بقجة السعادة",
+          "name_en": "Happiness Bundle",
+          "desc": "كريب محشو شوكولا وفواكه ومكسرات",
+          "desc_en": "Crepe stuffed with chocolate, fruits and nuts",
+          "price": 55000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "cr-awzi",
+          "name": "كريب أوزي",
+          "name_en": "Awzi Crepe",
+          "desc": "كريب حادق مع جبنة وخضار",
+          "desc_en": "Savory crepe with cheese and vegetables",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "cr-fruit-cream",
+          "name": "كريب رول فواكه مع قشطة",
+          "name_en": "Fruit Cream Crepe Roll",
+          "desc": "كريب ملفوف مع فواكه وقشطة",
+          "desc_en": "Rolled crepe with fruits and ashta",
+          "price": 40000,
+          "offer": false,
+          "hidden": false
+        },
+        {
+          "key": "cr-lotus",
+          "name": "كريب لوتس",
+          "name_en": "Lotus Crepe",
+          "desc": "كريب مع صوص لوتس وكريمة",
+          "desc_en": "Crepe with lotus sauce and cream",
+          "price": 40000,
           "offer": false,
           "hidden": false
         }
@@ -855,6 +2373,16 @@
           "price": 55000,
           "offer": false,
           "hidden": false
+        },
+        {
+          "key": "wf-sauces",
+          "name": "وافل صوصات",
+          "name_en": "Waffle with Sauces",
+          "desc": "وافل مع صوصات شوكولا وفواكه",
+          "desc_en": "Waffle with chocolate sauces and fruits",
+          "price": 45000,
+          "offer": false,
+          "hidden": false
         }
       ]
     },
@@ -880,110 +2408,6 @@
           "desc": "بان كيك هش مع عسل وفواكه",
           "desc_en": "Fluffy pancakes with honey and fruits",
           "price": 40000,
-          "offer": false,
-          "hidden": false
-        }
-      ]
-    },
-    "milkshakes": {
-      "label": "الموز وحليب",
-      "label_en": "Milkshakes",
-      "icon": "🥛",
-      "items": [
-        {
-          "key": "mk-tibee",
-          "name": "موز وحليب",
-          "name_en": "Banana Milkshake",
-          "desc": "موز طازج مع حليب",
-          "desc_en": "Fresh banana with milk",
-          "price": 30000,
-          "offer": false,
-          "hidden": false
-        },
-        {
-          "key": "mk-frez",
-          "name": "موز وحليب فريز",
-          "name_en": "Strawberry Banana Milkshake",
-          "desc": "فرز طازج مع حليب",
-          "desc_en": "Fresh cherries with milk",
-          "price": 35000,
-          "offer": false,
-          "hidden": false
-        },
-        {
-          "key": "mk-choco",
-          "name": "موز وحليب وشوكولا",
-          "name_en": "Chocolate Banana Milkshake",
-          "desc": "شوكولاتة مع حليب وموز",
-          "desc_en": "Chocolate with milk and banana",
-          "price": 35000,
-          "offer": false,
-          "hidden": false
-        },
-        {
-          "key": "mk-manj",
-          "name": "موز وحليب ومانجا",
-          "name_en": "Mango Banana Milkshake",
-          "desc": "مانجا طازجة مع حليب",
-          "desc_en": "Fresh mango with milk",
-          "price": 35000,
-          "offer": false,
-          "hidden": false
-        }
-      ]
-    },
-    "ashta": {
-      "label": "الأشاطي",
-      "label_en": "Ashta Specials",
-      "icon": "🍯",
-      "items": [
-        {
-          "key": "as-mhataba",
-          "name": "موز وحليب قشطة وعسل",
-          "name_en": "Banana with Cream and Honey",
-          "desc": "موز مع أشطة وعسل",
-          "desc_en": "Banana with ashta cream and honey",
-          "price": 40000,
-          "offer": false,
-          "hidden": false
-        },
-        {
-          "key": "as-ibrahim",
-          "name": "إمبراطور",
-          "name_en": "Emperor Special",
-          "desc": "أشطة مع عسل ومكسرات",
-          "desc_en": "Ashta with honey and nuts",
-          "price": 45000,
-          "offer": false,
-          "hidden": false
-        },
-        {
-          "key": "as-sibashal",
-          "name": "إمبراطور سبيشال",
-          "name_en": "Emperor Deluxe",
-          "desc": "أشطة مع قشطة وعسل",
-          "desc_en": "Ashta with cream and honey",
-          "price": 50000,
-          "offer": false,
-          "hidden": false
-        },
-        {
-          "key": "as-amkdad",
-          "name": "أفوكادو قشطة وعسل",
-          "name_en": "Avocado with Cream and Honey",
-          "desc": "أشطة طازجة مع عسل",
-          "desc_en": "Fresh ashta with honey",
-          "price": 45000,
-          "offer": false,
-          "hidden": false
-        },
-        {
-          "key": "as-sibashal2",
-          "name": "أفوكادو سبيشال",
-          "name_en": "Special Avocado",
-          "desc": "أفوكادو مع أشطة وعسل ومكسرات",
-          "desc_en": "Avocado with ashta, honey and nuts",
-          "price": 50000,
           "offer": false,
           "hidden": false
         }
@@ -1107,7 +2531,145 @@
     "برجر-مشروم-burg": "assets/items/r3-13.jpg",
     "يالنجي-appe": "assets/items/r4-02-yalanchi.jpg",
     "كولا-لتر-cold": "assets/items/r5-40.jpg",
-    "كريب-صوصات-crep": "assets/items/r5-39.jpg"
+    "كريب-صوصات-crep": "assets/items/r5-39.jpg",
+    "shw-ch-fatael": "assets/items/r1-03.jpg",
+    "shw-ch-farat-200": "assets/items/r1-10.jpg",
+    "shw-ch-farat-250": "assets/items/r1-10.jpg",
+    "shw-ch-fatael-500": "assets/items/r1-05.jpg",
+    "shw-ch-5-kartosheh": "assets/items/r1-13.jpg",
+    "shw-ch-arabi-extra": "assets/items/r1-04.jpg",
+    "shw-ch-arabi-fatael": "assets/items/r1-06.jpg",
+    "shw-mt-farat-200": "assets/items/r1-11.jpg",
+    "shw-mt-farat-250": "assets/items/r1-11.jpg",
+    "shw-mt-kartosheh-meal": "assets/items/r1-09.jpg",
+    "br-fish-1kg": "assets/items/br-fish.jpg",
+    "br-fish-500": "assets/items/br-fish.jpg",
+    "br-wings-bbq-meal": "assets/items/br-wings-bbq.jpg",
+    "br-wings-buffalo-meal": "assets/items/br-wings-buffalo.jpg",
+    "br-legs-grilled": "assets/items/r3-04.jpg",
+    "br-legs-broast": "assets/items/r3-08.jpg",
+    "ws-mexican-chicken": "assets/items/r2-09.jpg",
+    "ws-fish": "assets/items/ws-fish.jpg",
+    "ws-francisco": "assets/items/ws-francisco.jpg",
+    "ws-philly": "assets/items/ws-philly.jpg",
+    "ws-zinger-half": "assets/items/r3-02.jpg",
+    "ws-crispy-half": "assets/items/r3-01.jpg",
+    "bch-cheese": "assets/items/f-35-classic-chicken-burger.jpg",
+    "bch-fillet": "assets/items/r2-12.jpg",
+    "bmt-cheese": "assets/items/bg-cheese.jpg",
+    "bmt-steak": "assets/items/bg-steak.jpg",
+    "rz-fatteh-chicken": "assets/items/r3-17.jpg",
+    "rz-fatteh-meat": "assets/items/r3-17.jpg",
+    "rz-mansaf-shawarma-chicken": "assets/items/ok-mansaf-chicken.jpg",
+    "rz-mansaf-shawarma-meat": "assets/items/ok-mansaf-chicken.jpg",
+    "rz-mansaf-broast": "assets/items/r3-15.jpg",
+    "rz-mansaf-grilled": "assets/items/r3-14.jpg",
+    "rz-rizo-crispy": "assets/items/r3-16.jpg",
+    "ap-awzi-sarar": "assets/items/r4-06-cheese-pastries.jpg",
+    "ap-basha": "assets/items/r2-14.jpg",
+    "ap-tabbouleh": "assets/items/ap-tabbouleh.jpg",
+    "ap-harak": "assets/items/f-48-sfeeha-meat-pastries.jpg",
+    "ap-dakos": "assets/items/ap-muhammara.jpg",
+    "ap-jarjeer": "assets/items/ap-fattoush.jpg",
+    "ap-coleslaw": "assets/items/ap-coleslaw.jpg",
+    "ap-shish-barak": "assets/items/r4-06-cheese-pastries.jpg",
+    "ap-fattoush": "assets/items/ap-fattoush.jpg",
+    "ap-kibbeh-labanieh": "assets/items/r4-01-kibbeh.jpg",
+    "ap-kibbeh-grilled": "assets/items/r4-01-kibbeh.jpg",
+    "ap-lasagna-chicken": "assets/items/ap-lasagna.jpg",
+    "ap-lasagna-meat": "assets/items/ap-lasagna.jpg",
+    "ap-muhammara": "assets/items/ap-muhammara.jpg",
+    "ap-musakhan-roll": "assets/items/f-50-musakhan-chicken.jpg",
+    "ap-musakhan-roll-cheese": "assets/items/f-50-musakhan-chicken.jpg",
+    "ap-musakhan-roll-meat": "assets/items/r2-14.jpg",
+    "ap-mozzarella-sticks": "assets/items/ap-mozzarella-sticks.jpg",
+    "cd-cola-250": "assets/items/r5-09.jpg",
+    "cd-water-lg": "assets/items/r5-08.jpg",
+    "cd-fadi-juice": "assets/items/r5-13.jpg",
+    "fj-avocado-1l": "assets/items/r5-01.jpg",
+    "fj-avocado-15l": "assets/items/r5-01.jpg",
+    "fj-avocado-lg": "assets/items/r5-01.jpg",
+    "fj-avocado-md": "assets/items/r5-01.jpg",
+    "fj-fresh-1l": "assets/items/r5-16.jpg",
+    "fj-fresh-15l": "assets/items/r5-16.jpg",
+    "fj-fresh-lg": "assets/items/r5-14.jpg",
+    "fj-fresh-md": "assets/items/r5-13.jpg",
+    "fj-mix-lg": "assets/items/r5-21.jpg",
+    "fj-mix-md": "assets/items/r5-25.jpg",
+    "fs-fadi": "assets/items/r5-23.jpg",
+    "fs-family": "assets/items/r5-22.jpg",
+    "cr-happiness": "assets/items/r5-11.jpg",
+    "cr-awzi": "assets/items/r5-10.jpg",
+    "cr-fruit-cream": "assets/items/r5-12.jpg",
+    "cr-lotus": "assets/items/r5-39.jpg",
+    "wf-sauces": "assets/items/wf-sauces.jpg",
+    "mk-oreo": "assets/items/r5-31.jpg",
+    "mk-choco-shake": "assets/items/r5-28.jpg",
+    "mk-vanilla": "assets/items/ck-choco.jpg",
+    "mk-frez-shake": "assets/items/r5-29.jpg",
+    "as-banana-choco": "assets/items/r5-04.jpg",
+    "as-banana-berry": "assets/items/r5-03.jpg",
+    "as-emperor-berry": "assets/items/r5-02.jpg",
+    "as-emperor-choco": "assets/items/r5-05.jpg",
+    "as-emperor-nuts": "assets/items/r5-01.jpg",
+    "sd-fries-cheese": "assets/items/sd-fries-cheese.jpg",
+    "sd-fries-samoon": "assets/items/sd-fries-cheese.jpg",
+    "sd-fries-sayahi": "assets/items/sd-fries-cheese.jpg",
+    "sd-fries-plate": "assets/items/sd-fries-plate.jpg",
+    "sd-fries-box": "assets/items/r3-05.jpg",
+    "pz-margherita-sw": "assets/items/pz-margherita.jpg",
+    "pz-margherita-md": "assets/items/pz-margherita.jpg",
+    "pz-margherita-lg": "assets/items/pz-margherita.jpg",
+    "pz-four-seasons-sw": "assets/items/pz-four-seasons.jpg",
+    "pz-four-seasons-md": "assets/items/pz-four-seasons.jpg",
+    "pz-four-seasons-lg": "assets/items/pz-four-seasons.jpg",
+    "pz-ranch-sw": "assets/items/pz-cheese.jpg",
+    "pz-ranch-md": "assets/items/pz-cheese.jpg",
+    "pz-ranch-lg": "assets/items/pz-cheese.jpg",
+    "pz-shawarma-chicken-sw": "assets/items/pz-custom.jpg",
+    "pz-shawarma-chicken-md": "assets/items/pz-custom.jpg",
+    "pz-shawarma-chicken-lg": "assets/items/pz-custom.jpg",
+    "pz-shawarma-meat-sw": "assets/items/pz-sicilian.jpg",
+    "pz-shawarma-meat-md": "assets/items/pz-sicilian.jpg",
+    "pz-shawarma-meat-lg": "assets/items/pz-sicilian.jpg",
+    "pz-mexican-sw": "assets/items/pz-mexican.jpg",
+    "pz-mexican-md": "assets/items/pz-mexican.jpg",
+    "pz-mexican-lg": "assets/items/pz-mexican.jpg",
+    "pz-mixed-meat-md": "assets/items/pz-mixed-meat.jpg",
+    "pz-mixed-meat-lg": "assets/items/pz-mixed-meat.jpg",
+    "pz-custom-md": "assets/items/pz-four-seasons.jpg",
+    "pz-custom-lg": "assets/items/pz-four-seasons.jpg",
+    "ok-stuffed-eggplant": "assets/items/ok-stuffed-eggplant.jpg",
+    "ok-lamb-oil": "assets/items/ok-lamb-oil.jpg",
+    "ok-rice-peas-meat": "assets/items/ok-rice-peas-meat.jpg",
+    "ok-rice-fava-shank": "assets/items/ok-rice-fava-shank.jpg",
+    "ok-shakriyeh": "assets/items/ok-shakriyeh.jpg",
+    "ok-kebab-hindi": "assets/items/ok-kebab-hindi.jpg",
+    "ok-stuffed-zucchini": "assets/items/ok-stuffed-zucchini.jpg",
+    "ok-lamb-tomato": "assets/items/ok-lamb-tomato.jpg",
+    "ok-lamb-tahini": "assets/items/ok-lamb-tomato.jpg",
+    "ok-maqluba-chicken": "assets/items/ok-maqluba-chicken.jpg",
+    "ok-maqluba-meat": "assets/items/ok-maqluba-chicken.jpg",
+    "ok-stuffed-cabbage": "assets/items/ok-stuffed-cabbage.jpg",
+    "ok-molokhia-chicken": "assets/items/ok-molokhia-chicken.jpg",
+    "ok-molokhia-meat": "assets/items/ok-molokhia-chicken.jpg",
+    "ok-mandi-chicken": "assets/items/r3-16.jpg",
+    "ok-mandi-meat": "assets/items/r3-17.jpg",
+    "ok-mansaf-biryani-chicken": "assets/items/ok-biryani.jpg",
+    "ok-mansaf-biryani-meat": "assets/items/ok-biryani.jpg",
+    "ok-mansaf-freekeh-chicken": "assets/items/r3-16.jpg",
+    "ok-mansaf-freekeh-meat": "assets/items/r3-16.jpg",
+    "ok-mansaf-kabsa-chicken": "assets/items/ok-kabsa.jpg",
+    "ok-mansaf-kabsa-meat": "assets/items/ok-kabsa.jpg",
+    "ok-grape-leaves": "assets/items/r4-02-yalanchi.jpg",
+    "ck-banana-1l": "assets/items/r5-31.jpg",
+    "ck-banana-15l": "assets/items/r5-30.jpg",
+    "ck-banana-lg": "assets/items/r5-28.jpg",
+    "ck-banana-md": "assets/items/r5-29.jpg",
+    "ck-choco-lg": "assets/items/r5-28.jpg",
+    "ck-choco-md": "assets/items/r5-28.jpg",
+    "ck-berry-lg": "assets/items/r5-29.jpg",
+    "ck-berry-md": "assets/items/r5-29.jpg"
   },
   "settings": {
     "exchange_rate_syp_per_usd": 14000,
@@ -1146,7 +2708,7 @@
       "branch": "main",
       "path": "menu-data.json"
     },
-    "updated_ts": 1797551042,
+    "updated_ts": 1797631709,
     "section_images": {
       "offers": "img/cats/offers.jpg",
       "shawarma-chicken": "img/cats/shawarma-chicken.jpg",
@@ -1166,7 +2728,11 @@
       "pancakes": "img/cats/pancakes.jpg",
       "milkshakes": "img/cats/milkshakes.jpg",
       "ashta": "img/cats/ashta.jpg",
-      "hot-drinks": "img/cats/hot-drinks.jpg"
+      "hot-drinks": "img/cats/hot-drinks.jpg",
+      "sides": "assets/items/sd-fries-plate.jpg",
+      "pizza": "assets/items/pz-custom.jpg",
+      "oriental-kitchen": "assets/items/ok-mansaf-chicken.jpg",
+      "cocktails": "assets/items/r5-31.jpg"
     },
     "branches": [
       {

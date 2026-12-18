@@ -551,14 +551,9 @@
           </div>
           <div class="panel-body">
             <div id="branchList">
-              ${branches.map((b, i) => `
-                <div class="grid2" data-branch="${i}" style="align-items:end">
-                  <label class="field"><span>اسم الفرع</span>
-                    <input class="input" data-b-name value="${esc(b.name_ar || b.name_en || '')}"></label>
-                  <label class="field"><span>الأرقام (افصل بفاصلة)</span>
-                    <input class="input" data-b-phones value="${esc((b.phones || []).join(', '))}" dir="ltr"></label>
-                </div>`).join('') || '<p class="muted">ما في فروع.</p>'}
+              ${branches.map((b, i) => branchRow(b, i)).join('') || '<p class="muted" data-empty>ما في فروع — ضيف فرع بزر «+ فرع».</p>'}
             </div>
+            <p class="muted tiny">الزبون بيختار الفرع جوّا السلة، والطلب بينرسل ع «رقم واتساب الطلبات» تبع هالفرع. إذا تركته فاضي بيستخدم أول رقم.</p>
           </div>
         </div>
 
@@ -580,6 +575,22 @@
           <button class="btn primary" type="submit">حفظ التغييرات</button>
         </div>
       </form>`;
+  }
+
+  function branchRow(b, i) {
+    const name = b.name_ar || b.name_en || '';
+    return `
+      <div class="branch-row" data-branch="${i}" data-b-main="${b.main ? '1' : ''}" data-b-name-en="${esc(b.name_en || '')}">
+        <div class="grid2" style="align-items:end">
+          <label class="field"><span>اسم الفرع</span>
+            <input class="input" data-b-name value="${esc(name)}"></label>
+          <label class="field"><span>الأرقام (افصل بفاصلة)</span>
+            <input class="input" data-b-phones value="${esc((b.phones || []).join(', '))}" dir="ltr"></label>
+          <label class="field"><span>رقم واتساب الطلبات (اختياري)</span>
+            <input class="input" data-b-order value="${esc(b.order_phone || '')}" dir="ltr" placeholder="افتراضياً أول رقم"></label>
+        </div>
+        <button class="btn sm icon danger" type="button" data-b-del title="حذف الفرع">✕</button>
+      </div>`;
   }
 
   function bindSettings() {
@@ -605,8 +616,10 @@
 
       st.branches = $$('#branchList [data-branch]').map((row) => ({
         name_ar: row.querySelector('[data-b-name]').value.trim(),
-        name_en: '',
-        phones: row.querySelector('[data-b-phones]').value.split(',').map((s) => s.trim()).filter(Boolean)
+        name_en: row.dataset.bNameEn || '',
+        main: row.dataset.bMain === '1',
+        phones: row.querySelector('[data-b-phones]').value.split(',').map((s) => s.trim()).filter(Boolean),
+        order_phone: row.querySelector('[data-b-order]').value.trim()
       })).filter((b) => b.name_ar);
 
       const p1 = $('#newPass').value, p2 = $('#newPass2').value;
@@ -623,15 +636,31 @@
 
     $('#addBranchBtn').onclick = () => {
       const list = $('#branchList');
+      const empty = list.querySelector('[data-empty]');
+      if (empty) empty.remove();
       const i = list.querySelectorAll('[data-branch]').length;
-      const div = document.createElement('div');
-      div.className = 'grid2';
-      div.dataset.branch = i;
-      div.style.alignItems = 'end';
-      div.innerHTML = `<label class="field"><span>اسم الفرع</span><input class="input" data-b-name></label>
-        <label class="field"><span>الأرقام (افصل بفاصلة)</span><input class="input" data-b-phones dir="ltr"></label>`;
-      list.appendChild(div);
+      list.insertAdjacentHTML('beforeend', branchRow({}, i));
+      const row = list.lastElementChild;
+      const input = row && row.querySelector('[data-b-name]');
+      if (input) input.focus();
     };
+
+    const list = $('#branchList');
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-b-del]');
+      if (!btn) return;
+      const row = btn.closest('[data-branch]');
+      if (!row) return;
+      const name = row.querySelector('[data-b-name]').value.trim();
+      confirmDialog('حذف الفرع',
+        `متأكد بدك تحذف «${name || 'هالفرع'}»؟ ما رح يظهر بالسلة بعد «حفظ ونشر».`,
+        'حذف الفرع', () => {
+          row.remove();
+          if (!list.querySelector('[data-branch]')) {
+            list.innerHTML = '<p class="muted" data-empty>ما في فروع — ضيف فرع بزر «+ فرع».</p>';
+          }
+        }, true);
+    });
 
     $('#settingsReset').onclick = () => render();
   }

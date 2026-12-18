@@ -1128,7 +1128,7 @@
       "phone": "0964405088",
       "instagram": "",
       "facebook": "",
-      "whatsapp": "0964405087"
+      "whatsapp": "0964405088"
     },
     "hours": {
       "open_morning": "8:00 صباحاً",
@@ -1179,21 +1179,7 @@
           "0964405087",
           "0964405088"
         ],
-        "order_phone": "0964405087"
-      },
-      {
-        "name_ar": "فرع مليحا",
-        "name_en": "Mleiha Branch",
-        "phones": [
-          "0981229933"
-        ]
-      },
-      {
-        "name_ar": "فرع زبدين",
-        "name_en": "Zabdine Branch",
-        "phones": [
-          "0939363222"
-        ]
+        "order_phone": "0964405088"
       }
     ]
   }

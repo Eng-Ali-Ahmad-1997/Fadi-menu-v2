@@ -506,13 +506,14 @@
 
   function orderFormHtml() {
     const st = state.data.settings || {};
-    const branches = st.branches || [];
+    const branches = (st.branches || []).filter((b) => b.name_ar || b.name_en);
+    const only = branches.length === 1 ? (branches[0].name_ar || branches[0].name_en) : '';
     const branchOptions = [
-      '<option value="" selected disabled>اختر الفرع…</option>',
+      only ? '' : '<option value="" selected disabled>اختر الفرع…</option>',
       ...branches.map((b) => {
         const name = b.name_ar || b.name_en || '';
         const ph = b.order_phone || (b.phones || [])[0] || '';
-        return `<option value="${esc(name)}" data-phone="${esc(ph)}">${esc(name)}${ph ? ' — ' + esc(ph) : ''}</option>`;
+        return `<option value="${esc(name)}" data-phone="${esc(ph)}"${name === only ? ' selected' : ''}>${esc(name)}${ph ? ' — ' + esc(ph) : ''}</option>`;
       })
     ].join('');
 
@@ -534,10 +535,10 @@
           <label><input type="radio" name="oMode" value="pickup"><span>استلام من الفرع</span></label>
         </div>
       </div>
-      <div class="field" data-branch>
+      ${branches.length ? `<div class="field" data-branch>
         <label for="oBranch">الفرع <span class="req">*</span></label>
         <select class="select" id="oBranch" required>${branchOptions}</select>
-      </div>
+      </div>` : ''}
       <div class="field" data-addr>
         <label for="oAddr">العنوان</label>
         <input class="input" id="oAddr" type="text" placeholder="المنطقة، الشارع، علامة مميزة">
@@ -546,7 +547,9 @@
         <label for="oNote">ملاحظات (اختياري)</label>
         <textarea class="textarea" id="oNote" placeholder="أي طلبات خاصة..."></textarea>
       </div>
-      <p class="hint">الطلب بينرسل ع واتساب الفرع يلي بتختاره — لازم تختار الفرع أول شي.</p>`;
+      <p class="hint">${branches.length
+        ? 'الطلب بينرسل ع واتساب الفرع يلي بتختاره — لازم تختار الفرع أول شي.'
+        : 'الطلب بينرسل ع واتساب المطعم مباشرة.'}</p>`;
   }
 
   function bindOrderForm() {
@@ -557,7 +560,7 @@
     const sync = () => {
       const mode = sheet.querySelector('input[name="oMode"]:checked').value;
       addr.hidden = mode !== 'delivery';
-      branch.hidden = false;
+      if (branch) branch.hidden = false;
     };
     modes.forEach((m) => m.addEventListener('change', sync));
     sync();
@@ -588,7 +591,8 @@
 
     if (name.length < 2) return toast('اكتب اسمك أول شي', true);
     if (phone.replace(/\D/g, '').length < 9) return toast('رقم الهاتف غير صحيح', true);
-    if (!branch) {
+    const hasBranches = ((state.data.settings || {}).branches || []).some((b) => b.name_ar || b.name_en);
+    if (hasBranches && !branch) {
       if (branchSel) branchSel.focus({ preventScroll: false });
       return toast('اختر الفرع أول شي', true);
     }
@@ -609,7 +613,7 @@
       `الاسم: ${name}`,
       `الهاتف: ${phone}`,
       `الاستلام: ${mode === 'delivery' ? 'توصيل' : 'استلام من الفرع'}`,
-      `الفرع: ${branch}`,
+      branch ? `الفرع: ${branch}` : '',
       mode === 'delivery' ? `العنوان: ${addr.trim()}` : '',
       note ? `ملاحظات: ${note}` : '',
       '',
@@ -617,9 +621,9 @@
     ].filter((l) => l !== '').join('\n');
 
     const num = branchPhone ? intlPhone(branchPhone) : waNumber();
-    if (!num) return toast('رقم واتساب الفرع غير متوفر', true);
+    if (!num) return toast('رقم واتساب غير متوفر', true);
     window.open(`https://wa.me/${num}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    toast('تم تجهيز طلبك على واتساب ' + branch);
+    toast(branch ? 'تم تجهيز طلبك على واتساب ' + branch : 'تم تجهيز طلبك على واتساب');
   }
 
   /* ---------------- toast ---------------- */

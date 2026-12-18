@@ -62,6 +62,11 @@ a{color:inherit}
 .input:focus,.select:focus,.textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(58,34,22,.08)}
 .textarea{resize:vertical;min-height:76px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.branch-row{display:flex;gap:10px;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:14px}
+.branch-row:last-child{border-bottom:0}
+.branch-row .grid2{flex:1;min-width:0}
+.branch-row .field{margin-bottom:0}
+.branch-row .btn{flex:0 0 auto}
 .pw{position:relative;display:block}
 .pw .input{padding-inline-end:66px}
 .pw-toggle{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);

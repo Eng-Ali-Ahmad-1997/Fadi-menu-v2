@@ -362,7 +362,8 @@
               : ''}
           </div>`).join('')}
       </div>
-      <div class="credit">${esc((st.restaurant && st.restaurant.name_ar) || 'مأكولات أطيب فادي')}</div>`;
+      <div class="credit">${esc((st.restaurant && st.restaurant.name_ar) || 'مأكولات أطيب فادي')}</div>
+      <a class="admin-entry" href="admin/" rel="nofollow">لوحة التحكم</a>`;
   }
 
   /* ---------------- sheets ---------------- */

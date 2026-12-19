@@ -2708,7 +2708,7 @@
       "branch": "main",
       "path": "menu-data.json"
     },
-    "updated_ts": 1797631709,
+    "updated_ts": 1797714775,
     "section_images": {
       "offers": "img/cats/offers.jpg",
       "shawarma-chicken": "img/cats/shawarma-chicken.jpg",
@@ -2746,6 +2746,24 @@
           "0964405088"
         ],
         "order_phone": "0964405088"
+      },
+      {
+        "name_ar": "فرع مليحا",
+        "name_en": "Mleiha Branch",
+        "main": false,
+        "phones": [
+          "0981229933"
+        ],
+        "order_phone": "0981229933"
+      },
+      {
+        "name_ar": "فرع زبدين",
+        "name_en": "Zabdin Branch",
+        "main": false,
+        "phones": [
+          "0939363222"
+        ],
+        "order_phone": "0939363222"
       }
     ]
   }

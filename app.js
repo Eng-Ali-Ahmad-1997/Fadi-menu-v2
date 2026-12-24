@@ -685,6 +685,23 @@
       const btn = e.target.closest('[data-phone]');
       if (btn) openPhoneSheet(btn.dataset.phone);
     });
+
+    /* الشعار: ضغطة = رجوع لأول المينيو، ضغطتان متتاليتان = لوحة التحكم */
+    let brandTapTimer = null;
+    const brand = document.querySelector('.brand');
+    if (brand) brand.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (brandTapTimer) {
+        clearTimeout(brandTapTimer);
+        brandTapTimer = null;
+        location.href = 'admin/';
+      } else {
+        brandTapTimer = setTimeout(() => {
+          brandTapTimer = null;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 280);
+      }
+    });
     $('#cats').addEventListener('click', (e) => {
       const chip = e.target.closest('.chip');
       if (chip) {

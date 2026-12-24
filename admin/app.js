@@ -165,6 +165,7 @@
       err.hidden = false;
       return;
     }
+    try { await serverLogin(user, pass); } catch (_) {}
     sessionStorage.setItem(LS.auth, '1');
     enterShell();
   }
@@ -180,53 +181,30 @@
     location.reload();
   }
 
-  /* ================= github ================= */
-  async function gh(method, path, body) {
-    const url = path.startsWith('http') ? path
-      : `https://api.github.com/repos/${state.cfg.repo}/${path}`;
-    const res = await fetch(url, {
-      method,
-      headers: {
-        Authorization: `Bearer ${state.token}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
-      },
-      body: body ? JSON.stringify(body) : undefined
-    });
+  /* ================= server api ================= */
+  async function api(method, url, body) {
+    const opts = { method, headers: {} };
+    if (body !== undefined) {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(body);
+    }
+    if (state.token) opts.headers['Authorization'] = 'Bearer ' + state.token;
+    const res = await fetch(url, opts);
     const json = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const err = new Error(json.message || `HTTP ${res.status}`);
+      const err = new Error(json.error || `HTTP ${res.status}`);
       err.status = res.status;
       throw err;
     }
     return json;
   }
 
-  async function remoteSha(path) {
-    try {
-      const data = await gh('GET', `contents/${path}?ref=${encodeURIComponent(state.cfg.branch)}`);
-      return data && data.sha;
-    } catch (e) {
-      if (e.status === 404) return null;
-      throw e;
-    }
-  }
-
-  function b64utf8(str) {
-    const bytes = new TextEncoder().encode(str);
-    let bin = '';
-    const chunk = 0x8000;
-    for (let i = 0; i < bytes.length; i += chunk) {
-      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-    }
-    return btoa(bin);
-  }
-
-  async function putFile(path, contentB64, message) {
-    const sha = await remoteSha(path);
-    const body = { message, content: contentB64, branch: state.cfg.branch };
-    if (sha) body.sha = sha;
-    return gh('PUT', `contents/${path}`, body);
+  async function serverLogin(username, password) {
+    const j = await api('POST', '/api/login', { username, password });
+    if (!j || !j.token) { const e = new Error('BAD_LOGIN'); throw e; }
+    state.token = j.token;
+    try { localStorage.setItem(LS.token, j.token); } catch (_) {}
+    return j;
   }
 
   /* ================= publish ================= */
@@ -234,11 +212,6 @@
 
   async function publish() {
     if (publishing) return;
-    if (!state.token) {
-      toast('أضف توكن GitHub أولاً من صفحة النشر', 'err');
-      setView('publish');
-      return;
-    }
     publishing = true;
     const btn = $('#publishTopBtn');
     const label = btn.textContent;
@@ -247,33 +220,39 @@
     try {
       const uploads = Object.entries(state.uploads);
       for (let i = 0; i < uploads.length; i++) {
-        const [path, dataUrl] = uploads[i];
+        const [oldPath, dataUrl] = uploads[i];
         btn.textContent = `رفع الصور ${i + 1}/${uploads.length}`;
-        await putFile(path, dataUrl.split(',')[1], `صورة: ${path}`);
+        const up = await api('POST', '/api/upload', {
+          name: oldPath.split('/').pop(),
+          data: dataUrl.split(',')[1]
+        });
+        const newPath = up && up.path;
+        if (newPath && newPath !== oldPath) {
+          const raw = JSON.stringify(state.data);
+          if (raw.includes(oldPath)) state.data = JSON.parse(raw.split(oldPath).join(newPath));
+        }
       }
 
       btn.textContent = 'نشر البيانات…';
       state.data.settings = state.data.settings || {};
       state.data.settings.updated_ts = Math.floor(Date.now() / 1000);
-      const json = JSON.stringify(state.data, null, 2) + '\n';
-      const res = await putFile(
-        state.cfg.path,
-        b64utf8(json),
-        `تحديث المنيو من لوحة التحكم — ${new Date().toLocaleString('ar-SY', { hour12: true })}`
-      );
+      await api('POST', '/api/save', state.data);
 
       state.uploads = {};
       clearDirty();
       saveDraft();
-      state.lastPublish = {
-        sha: (res.commit && res.commit.sha) || '',
-        url: (res.commit && res.commit.html_url) || '',
-        at: Date.now()
-      };
-      toast('تم النشر — الموقع بيتحدّث خلال دقيقة', 'ok');
+      state.lastPublish = { sha: '', url: '', at: Date.now() };
+      toast('تم النشر — التغييرات ظاهرة على الموقع فوراً', 'ok');
       render();
     } catch (e) {
-      toast('فشل النشر: ' + e.message, 'err');
+      if (e.status === 401) {
+        state.token = '';
+        try { localStorage.removeItem(LS.token); } catch (_) {}
+        toast('انتهت جلسة السيرفر — سجّل دخول من صفحة النشر ثم أعد النشر', 'err');
+        setView('publish');
+      } else {
+        toast('فشل النشر: ' + e.message, 'err');
+      }
     } finally {
       publishing = false;
       btn.disabled = false;
@@ -327,7 +306,7 @@
     menu: ['المينيو', 'عدّل الأسعار، أضف أو احذف أصناف، وفعّل العروض.'],
     sections: ['الأقسام', 'أضف أقساماً، غيّر صورها أو رتّبها.'],
     settings: ['الإعدادات', 'بيانات المطعم والفروع وأرقام التواصل.'],
-    publish: ['النشر', 'ارفع التغييرات على GitHub ليظهر التحديث بالموقع.']
+    publish: ['النشر', 'اضغط «حفظ ونشر» بتتحفظ التغييرات مباشرة على السيرفر.']
   };
 
   function setView(v) {
@@ -427,7 +406,7 @@
           <div class="stale-row">
             <div>
               <b>في مسودة محفوظة من قبل آخر نشر</b>
-              <span class="muted tiny">النسخة المنشورة على GitHub أحدث — عرضنا النسخة المنشورة، والمسودة محفوظة لحتى تقرر.</span>
+              <span class="muted tiny">النسخة المنشورة على الموقع أحدث — عرضنا النسخة المنشورة، والمسودة محفوظة لحتى تقرر.</span>
             </div>
             <button class="btn sm" type="button" data-draft="use">استخدم مسودتي</button>
             <button class="btn sm ghost" type="button" data-draft="drop">تجاهلها</button>
@@ -685,38 +664,22 @@
       </div>
 
       <div class="panel">
-        <div class="panel-head"><h2>توكن GitHub</h2></div>
+        <div class="panel-head"><h2>الحفظ على السيرفر</h2></div>
         <div class="panel-body">
-          <label class="field"><span>Personal Access Token</span>
-            <span class="pw">
-              <input class="input" id="tokenInput" type="password" dir="ltr" placeholder="github_pat_… أو ghp_…" value="${esc(state.token)}">
-              <button class="pw-toggle" type="button" id="tokenToggle">إظهار</button>
-            </span>
-          </label>
-          <label class="switch" style="margin-bottom:12px">
-            <input type="checkbox" id="rememberToken" ${localStorage.getItem(LS.token) ? 'checked' : ''}><i></i>
-            احفظ التوكن على هذا المتصفح
-          </label>
-          <button class="btn" type="button" id="saveTokenBtn">حفظ التوكن</button>
+          ${state.token
+            ? `<p class="status"><span class="dot-ok"></span> مسجّل على السيرفر — التعديلات بتُحفظ مباشرة عند الضغط على «حفظ ونشر».</p>`
+            : `<label class="field"><span>اسم المستخدم</span>
+                 <input class="input" id="srvUser" dir="ltr" value="admin"></label>
+               <label class="field"><span>كلمة المرور (نفس بيانات دخول اللوحة)</span>
+                 <span class="pw">
+                   <input class="input" id="tokenInput" type="password" dir="ltr" placeholder="كلمة المرور">
+                   <button class="pw-toggle" type="button" id="tokenToggle">إظهار</button>
+                 </span>
+               </label>
+               <button class="btn" type="button" id="saveTokenBtn">تسجيل الدخول للسيرفر</button>`}
           <div class="note" style="margin-top:12px">
-            يحتاج التوكن صلاحية <b>Contents: Read and write</b> على مستودع
-            <code>${esc(state.cfg.repo)}</code>. لو ما عندك توكن، استعمل «تحميل JSON» وارفعه يدوياً على GitHub.
+            الحفظ يتم <b>مباشرة على السيرفر</b> — بدون أي توكين خارجي.
           </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head"><h2>المستودع</h2></div>
-        <div class="panel-body">
-          <div class="grid2">
-            <label class="field"><span>المستودع (owner/repo)</span>
-              <input class="input" id="cfgRepo" dir="ltr" value="${esc(state.cfg.repo)}"></label>
-            <label class="field"><span>الفرع</span>
-              <input class="input" id="cfgBranch" dir="ltr" value="${esc(state.cfg.branch)}"></label>
-            <label class="field"><span>مسار ملف البيانات</span>
-              <input class="input" id="cfgPath" dir="ltr" value="${esc(state.cfg.path)}"></label>
-          </div>
-          <button class="btn" type="button" id="saveCfgBtn">حفظ الإعدادات</button>
         </div>
       </div>
 
@@ -725,12 +688,12 @@
         <div class="panel-body">
           <div class="steps">
             <div class="step"><i>1</i><div>عدّل المينيو من تبويب «المينيو» أو «الأقسام».</div></div>
-            <div class="step"><i>2</i><div>اضغط <b>حفظ ونشر</b> — بينرفع <code>menu-data.json</code> (والصور الجديدة) على GitHub.</div></div>
-            <div class="step"><i>3</i><div>GitHub Pages بيتحدّث تلقائياً خلال دقيقة تقريباً.</div></div>
+            <div class="step"><i>2</i><div>اضغط <b>حفظ ونشر</b> — بتُحفظ التغييرات (والصور الجديدة) مباشرة على السيرفر.</div></div>
+            <div class="step"><i>3</i><div>الزبون يشوف التعديلات فوراً عند تحديث صفحة المينيو.</div></div>
           </div>
           <div class="toolbar" style="margin:16px 0 0">
             <button class="btn primary" type="button" id="publishBtn">حفظ ونشر الآن</button>
-            <button class="btn" type="button" id="pullBtn">تحديث من GitHub</button>
+            <button class="btn" type="button" id="pullBtn">تحديث من الموقع</button>
             <button class="btn" type="button" id="dlBtn">تحميل JSON</button>
             <label class="btn" style="cursor:pointer">
               استيراد JSON
@@ -977,7 +940,7 @@
 
     $('#logout').onclick = logout;
     $('#reloadBtn').onclick = () => {
-      if (state.dirty && !confirm('في تغييرات غير منشورة — تحديث من GitHub بيلغيها. متابعة؟')) return;
+      if (state.dirty && !confirm('في تغييرات غير منشورة — التحديث من الموقع بيلغيها. متابعة؟')) return;
       pullRemote();
     };
     $('#publishTopBtn').onclick = publish;
@@ -1068,7 +1031,6 @@
         if (btn.id === 'pullBtn') return pullRemote();
         if (btn.id === 'dlBtn') return downloadJson();
         if (btn.id === 'saveTokenBtn') return saveToken();
-        if (btn.id === 'saveCfgBtn') return saveCfg();
       }
 
       if (t.id === 'importInput' ) return;
@@ -1095,9 +1057,6 @@
         markDirty(); render();
       }
       if (t.id === 'importInput' && t.files[0]) importJson(t.files[0]);
-      if (t.id === 'rememberToken') {
-        if (!t.checked) localStorage.removeItem(LS.token);
-      }
     });
 
     $('#view').addEventListener('input', (e) => {
@@ -1119,22 +1078,18 @@
     });
   }
 
-  function saveToken() {
-    const v = $('#tokenInput').value.trim();
-    if (!v) return toast('حط التوكن أول', 'err');
-    state.token = v;
-    if ($('#rememberToken').checked) localStorage.setItem(LS.token, v);
-    toast('تم حفظ التوكن', 'ok');
-  }
-
-  function saveCfg() {
-    state.cfg = {
-      repo: $('#cfgRepo').value.trim() || state.cfg.repo,
-      branch: $('#cfgBranch').value.trim() || 'main',
-      path: $('#cfgPath').value.trim() || 'menu-data.json'
-    };
-    localStorage.setItem(LS.cfg, JSON.stringify(state.cfg));
-    toast('تم حفظ الإعدادات', 'ok');
+  async function saveToken() {
+    const userEl = $('#srvUser');
+    const user = (userEl && userEl.value.trim()) || 'admin';
+    const pass = $('#tokenInput') && $('#tokenInput').value;
+    if (!pass) return toast('حط كلمة المرور أول', 'err');
+    try {
+      await serverLogin(user, pass);
+      toast('تم تسجيل الدخول للسيرفر', 'ok');
+      render();
+    } catch (e) {
+      toast('فشل تسجيل الدخول: ' + (e.status === 401 ? 'بيانات غير صحيحة' : e.message), 'err');
+    }
   }
 
   function moveSection(key, dir) {
@@ -1161,6 +1116,12 @@
       if (saved && saved.repo) state.cfg = saved;
     } catch (_) {}
     state.token = localStorage.getItem(LS.token) || '';
+    if (state.token) {
+      try {
+        const s = await fetch('/api/session', { headers: { Authorization: 'Bearer ' + state.token } });
+        if (!s.ok) { state.token = ''; localStorage.removeItem(LS.token); }
+      } catch (_) {}
+    }
 
     try {
       const res = await fetch(`../${state.cfg.path}?t=${Date.now()}`, { cache: 'no-store' });

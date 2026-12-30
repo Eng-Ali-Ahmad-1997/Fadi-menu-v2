@@ -129,6 +129,17 @@
   }
 
   /* ---------------- data ---------------- */
+  // نسخة الكاش للصور المرفوعة: تتغيّر مع كل حفظ فتظهر الصورة الجديدة فورًا
+  function imgVer() {
+    return String((state.data && state.data.settings && state.data.settings.updated_ts) || 0);
+  }
+  function imgUrl(p) {
+    if (!p) return '';
+    if (!/^(uploads\/|img\/bb-)/.test(p)) return p;
+    const v = imgVer();
+    return p + (v !== '0' ? `?v=${v}` : '');
+  }
+
   function buildModel() {
     const menu = state.data.menu || {};
     const images = state.data.images || {};
@@ -138,12 +149,12 @@
       const sec = menu[key] || {};
       const items = (sec.items || [])
         .filter((it) => it && !it.hidden && it.name)
-        .map((it) => ({ ...it, key: it.key || `${key}-${it.name}`, img: images[it.key] || it.img || '' }));
+        .map((it) => ({ ...it, key: it.key || `${key}-${it.name}`, img: imgUrl(images[it.key] || it.img || '') }));
       return {
         key,
         label: sec.label || sec.label_en || key,
         icon: sec.icon || '',
-        img: cats[key] || '',
+        img: imgUrl(cats[key] || ''),
         items
       };
     });
@@ -161,7 +172,7 @@
     if (flagged.length) {
       let target = sections.find((s) => s.key === offersKey);
       if (!target) {
-        target = { key: offersKey, label: 'عروض مميزة', icon: '🔥', img: cats.offers || '', items: [] };
+        target = { key: offersKey, label: 'عروض مميزة', icon: '🔥', img: imgUrl(cats.offers || ''), items: [] };
         sections.unshift(target);
       }
       const seen = new Set(target.items.map((it) => it.key));
@@ -286,7 +297,7 @@
 
     menu.innerHTML = state.sections.map((sec) => `
       <section class="section" id="sec-${esc(sec.key)}" data-sec="${esc(sec.key)}">
-        <h2 class="section-title">${esc(sec.label)}</h2>
+        <h2 class="section-title">${sec.img ? `<img class="sec-ico" src="${esc(imgUrl(sec.img))}" alt="" loading="lazy">` : ''}<span>${esc(sec.label)}</span></h2>
         <div class="grid">${sec.items.map(cardHtml).join('')}</div>
       </section>`).join('');
     revealCards();

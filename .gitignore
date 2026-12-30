@@ -1,0 +1,18 @@
+# بيانات المنيو الحيّة (تُحفظ خارج الكود على السيرفر: DATA_DIR)
+/data/
+/.data/
+/menu-data.json
+menu-data.json.tmp
+sessions.json
+
+# نسخ احتياطية وصور مرفوعة من لوحة التحكم
+/backups/
+/img/bb-*
+/uploads/
+/data/uploads/
+/.data/uploads/
+
+# ملفات مؤقتة
+*.bak-*
+*.tmp
+.DS_Store

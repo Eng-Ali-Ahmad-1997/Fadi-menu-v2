@@ -21,8 +21,9 @@
     q: '',
     secFilter: '',
     token: '',
-    cfg: { repo: 'tomasloper266-svg/Fadi-menu-v2', branch: 'main', path: 'menu-data.json' },
+    cfg: { path: 'menu-data.json' },
     imgVer: 0,
+    baseTs: 0,
     lastPublish: null
   };
 
@@ -48,7 +49,8 @@
   function imgSrc(path) {
     if (!path) return '';
     if (state.uploads[path]) return state.uploads[path];
-    return '../' + path + (state.imgVer ? `?v=${state.imgVer}` : '');
+    const v = (state.data && state.data.settings && state.data.settings.updated_ts) || state.imgVer || 0;
+    return '../' + path + (v ? `?v=${v}` : '');
   }
 
   async function sha256(str) {
@@ -146,6 +148,37 @@
   /* ================= auth ================= */
   function isAuthed() { return sessionStorage.getItem(LS.auth) === '1'; }
 
+  /* شريط حالة ثابت: يوضّح نتيجة الحفظ (نجح/فشل) بدل الرسائل العابرة */
+  function setStatus(kind, text, actionLabel, actionFn) {
+    let bar = $('#saveStatus');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'saveStatus';
+      bar.className = 'save-status';
+      bar.innerHTML = '<span class="ss-text"></span><button type="button" class="ss-act" hidden></button><button type="button" class="ss-x" aria-label="إغلاق">✕</button>';
+      document.body.appendChild(bar);
+      bar.querySelector('.ss-x').onclick = () => { bar.hidden = true; };
+    }
+    bar.hidden = false;
+    bar.dataset.kind = kind;
+    bar.querySelector('.ss-text').textContent = text;
+    const act = bar.querySelector('.ss-act');
+    if (actionLabel && actionFn) {
+      act.hidden = false;
+      act.textContent = actionLabel;
+      act.onclick = actionFn;
+    } else {
+      act.hidden = true;
+      act.onclick = null;
+    }
+    if (kind === 'ok') setTimeout(() => { if (bar.dataset.kind === 'ok') bar.hidden = true; }, 6000);
+  }
+
+  function clockText(ts) {
+    const d = ts ? new Date(ts * 1000) : new Date();
+    return d.toLocaleString('ar-SY', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  }
+
   async function doLogin(e) {
     e.preventDefault();
     const user = $('#lgUser').value.trim();
@@ -153,19 +186,25 @@
     const err = $('#lgErr');
     err.hidden = true;
 
-    if (!state.data) { err.textContent = 'تعذّر تحميل بيانات المنيو.'; err.hidden = false; return; }
-
-    const admin = settings().admin || {};
-    const okUser = (admin.username || 'admin') === user;
-    const hash = await sha256(pass);
-    const okPass = (admin.password_sha256 || '') === hash;
-
-    if (!okUser || !okPass) {
-      err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+    // السيرفر هو المرجع الوحيد: بدون جلسة سيرفر الحفظ ما بينفع
+    try {
+      await serverLogin(user, pass);
+    } catch (ex) {
+      if (ex.status === 401) {
+        // يمكن بيانات الصفحة قديمة — نعيد تحميلها ونعطي رسالة واضحة
+        err.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+      } else if (ex.status === 429 || ex.status === 403) {
+        err.textContent = 'محاولات كثيرة — انتظر قليلاً ثم أعد المحاولة.';
+      } else {
+        err.textContent = 'تعذّر الوصول للسيرفر (' + (ex.message || 'شبكة') + '). تأكد من الاتصال وأعد المحاولة.';
+      }
       err.hidden = false;
       return;
     }
-    try { await serverLogin(user, pass); } catch (_) {}
+
+    // مزامنة أحدث نسخة من البيانات بعد الدخول حتى ما تنحفظ نسخة قديمة
+    await pullRemote({ quiet: true });
+
     sessionStorage.setItem(LS.auth, '1');
     enterShell();
   }
@@ -182,8 +221,8 @@
   }
 
   /* ================= server api ================= */
-  async function api(method, url, body) {
-    const opts = { method, headers: {} };
+  async function api(method, url, body, extraHeaders) {
+    const opts = { method, headers: { ...(extraHeaders || {}) } };
     if (body !== undefined) {
       opts.headers['Content-Type'] = 'application/json';
       opts.body = JSON.stringify(body);
@@ -236,21 +275,40 @@
       btn.textContent = 'نشر البيانات…';
       state.data.settings = state.data.settings || {};
       state.data.settings.updated_ts = Math.floor(Date.now() / 1000);
-      await api('POST', '/api/save', state.data);
+      const saved = await api('POST', '/api/save', state.data, { 'X-Base-Ts': String(state.baseTs || 0) });
+      const savedTs = saved.updated_ts || state.data.settings.updated_ts;
+      state.baseTs = Number(savedTs) || 0;
+
+      // تحقّق حقيقي: نقرأ النسخة المخزّنة على السيرفر ونتأكد إنها نفس اللي حفظناها
+      const verify = await fetch(`../menu-data.json?t=${Date.now()}`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const remoteTs = (verify && verify.settings && verify.settings.updated_ts) || 0;
+      if (remoteTs !== savedTs) {
+        throw new Error('السيرفر ما أكّد الحفظ — التغييرات مش منشورة');
+      }
 
       state.uploads = {};
       clearDirty();
       saveDraft();
-      state.lastPublish = { sha: '', url: '', at: Date.now() };
-      toast('تم النشر — التغييرات ظاهرة على الموقع فوراً', 'ok');
+      state.lastPublish = { at: Date.now() };
+      setStatus('ok', `✔ محفوظ على السيرفر — ${clockText(savedTs)}`);
+      toast('تم الحفظ على السيرفر — التغييرات ظاهرة على الموقع فوراً', 'ok');
       render();
     } catch (e) {
       if (e.status === 401) {
         state.token = '';
         try { localStorage.removeItem(LS.token); } catch (_) {}
-        toast('انتهت جلسة السيرفر — سجّل دخول من صفحة النشر ثم أعد النشر', 'err');
+        setStatus('err', '⚠ ما انحفظ شي: انتهت جلسة السيرفر. سجّل الدخول من جديد وأعد النشر.', 'تسجيل الدخول', () => setView('publish'));
+        toast('انتهت جلسة السيرفر — ما انحفظ أي تغيير', 'err');
         setView('publish');
+      } else if (e.message === 'STALE_DATA') {
+        setStatus('warn', '⚠ في تعديلات أحدث على السيرفر من جهاز/جلسة تانية — ما انحفظ شي. حدّث البيانات ثم أعد النشر.', 'تحديث من السيرفر', () => pullRemote());
+        toast('حدا عدّل المنيو بعدك — حدّث قبل الحفظ', 'err');
+      } else if (e.message === 'EMPTY_MENU_GUARD') {
+        setStatus('err', '⚠ المنيو فاضي بالكامل — رفض السيرفر الحفظ. أضف صنف واحد على الأقل ثم أعد النشر.', 'إعادة المحاولة', () => publish());
+        toast('رفض السيرفر حفظ منيو فاضي', 'err');
       } else {
+        setStatus('err', '⚠ ما انحفظ شي على السيرفر: ' + e.message, 'إعادة المحاولة', () => publish());
         toast('فشل النشر: ' + e.message, 'err');
       }
     } finally {
@@ -260,18 +318,62 @@
     }
   }
 
-  async function pullRemote() {
+  async function pullRemote(opts = {}) {
     try {
       const res = await fetch(`../${state.cfg.path}?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       state.data = await res.json();
+      state.baseTs = Number(state.data?.settings?.updated_ts || 0);
       state.uploads = {};
       clearDirty();
       saveDraft();
-      toast('تم التحديث من الموقع', 'ok');
+      if (!opts.quiet) toast('تم التحديث من الموقع', 'ok');
+      render();
+      return true;
+    } catch (e) {
+      if (!opts.quiet) toast('تعذّر التحديث: ' + e.message, 'err');
+      return false;
+    }
+  }
+
+  /* تغيير كلمة المرور: فوري على السيرفر + تحقّق بإعادة الدخول */
+  async function changePassword() {
+    const cur = ($('#curPass') || {}).value || '';
+    const p1 = ($('#newPass') || {}).value || '';
+    const p2 = ($('#newPass2') || {}).value || '';
+
+    if (!p1 && !p2) return toast('اكتب كلمة المرور الجديدة أولاً', 'err');
+    if (p1.length < 8) return toast('كلمة المرور قصيرة — ٨ أحرف على الأقل', 'err');
+    if (p1 !== p2) return toast('كلمتا المرور غير متطابقتين', 'err');
+    if (!cur) return toast('اكتب كلمة المرور الحالية', 'err');
+
+    try {
+      const r = await api('POST', '/api/password', { current_password: cur, new_password: p1 });
+      settings().admin = { ...(settings().admin || {}), password_sha256: await sha256(p1) };
+      if (state.data.settings) state.data.settings.updated_ts = r.updated_ts || state.data.settings.updated_ts;
+
+      // تحقّق فوري: هل السيرفر يقبل الكلمة الجديدة؟
+      try {
+        await serverLogin((settings().admin.username || 'admin'), p1);
+        setStatus('ok', `✔ تغيّرت كلمة المرور على السيرفر — ${clockText(r.updated_ts)}`);
+        toast('تم تغيير كلمة المرور — استخدم الكلمة الجديدة من المرة القادمة', 'ok');
+      } catch (_) {
+        setStatus('warn', '⚠ انحفظت الكلمة الجديدة على السيرفر لكن التحقّق فشل — جرّب تسجيل الخروج والدخول بالكلمة الجديدة.');
+      }
+      $('#curPass').value = ''; $('#newPass').value = ''; $('#newPass2').value = '';
+      clearDirty();
       render();
     } catch (e) {
-      toast('تعذّر التحديث: ' + e.message, 'err');
+      if (e.status === 401) {
+        setStatus('err', '⚠ انتهت الجلسة — سجّل الدخول من جديد ثم أعد المحاولة', 'تسجيل الدخول', () => setView('publish'));
+        setView('publish');
+      } else if (e.status === 403) {
+        toast('كلمة المرور الحالية غير صحيحة', 'err');
+      } else if (e.status === 400) {
+        toast('كلمة المرور الجديدة قصيرة — ٨ أحرف على الأقل', 'err');
+      } else {
+        setStatus('err', '⚠ ما تغيّرت كلمة المرور: ' + e.message, 'إعادة المحاولة', () => changePassword());
+      }
     }
   }
 
@@ -405,8 +507,8 @@
         <div class="panel stale">
           <div class="stale-row">
             <div>
-              <b>في مسودة محفوظة من قبل آخر نشر</b>
-              <span class="muted tiny">النسخة المنشورة على الموقع أحدث — عرضنا النسخة المنشورة، والمسودة محفوظة لحتى تقرر.</span>
+              <b>في مسودة محفوظة في هذا المتصفح (غير منشورة)</b>
+              <span class="muted tiny">المعروض الآن هو النسخة المنشورة على السيرفر. المسودة محفوظة لحتى تقرر.</span>
             </div>
             <button class="btn sm" type="button" data-draft="use">استخدم مسودتي</button>
             <button class="btn sm ghost" type="button" data-draft="drop">تجاهلها</button>
@@ -539,13 +641,18 @@
         <div class="panel">
           <div class="panel-head"><h2>كلمة المرور</h2></div>
           <div class="panel-body">
+            <label class="field"><span>كلمة المرور الحالية</span>
+              <input class="input" id="curPass" type="password" autocomplete="current-password" placeholder="مطلوبة عند التغيير"></label>
             <div class="grid2">
               <label class="field"><span>كلمة المرور الجديدة</span>
-                <input class="input" id="newPass" type="password" placeholder="اتركها فاضية إذا ما بدك تغييرها"></label>
+                <input class="input" id="newPass" type="password" autocomplete="new-password" placeholder="اتركها فاضية إذا ما بدك تغييرها"></label>
               <label class="field"><span>تأكيد كلمة المرور</span>
-                <input class="input" id="newPass2" type="password"></label>
+                <input class="input" id="newPass2" type="password" autocomplete="new-password"></label>
             </div>
-            <p class="muted tiny">تُحفظ كـ hash داخل <code>menu-data.json</code> — ما بتظهر كنص.</p>
+            <div class="toolbar" style="justify-content:flex-start">
+              <button class="btn" type="button" id="changePassBtn">حفظ كلمة المرور الآن</button>
+            </div>
+            <p class="muted tiny">تُحفظ مباشرة على السيرفر (مشفّرة) بدون الحاجة لـ«حفظ ونشر» — ٨ أحرف على الأقل.</p>
           </div>
         </div>
 
@@ -603,15 +710,16 @@
 
       const p1 = $('#newPass').value, p2 = $('#newPass2').value;
       if (p1 || p2) {
-        if (p1.length < 6) return toast('كلمة المرور قصيرة (6 أحرف عالاقل)', 'err');
-        if (p1 !== p2) return toast('كلمتا المرور غير متطابقتين', 'err');
-        st.admin = { ...(st.admin || {}), password_sha256: await sha256(p1) };
+        return toast('غيّر كلمة المرور بزر «حفظ كلمة المرور الآن» تحت الحقل', 'err');
       }
 
       markDirty();
       toast('تم الحفظ — بدها «حفظ ونشر»', 'ok');
       render();
     });
+
+    const changePassBtn = $('#changePassBtn');
+    if (changePassBtn) changePassBtn.onclick = () => changePassword();
 
     $('#addBranchBtn').onclick = () => {
       const list = $('#branchList');
@@ -1127,6 +1235,7 @@
       const res = await fetch(`../${state.cfg.path}?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       state.data = await res.json();
+      state.baseTs = Number(state.data?.settings?.updated_ts || 0);
     } catch (e) {
       $('#login').innerHTML = `<div class="login-card"><h1>تعذّر تحميل البيانات</h1>
         <p class="muted">${esc(e.message)}</p><p class="muted tiny">تأكد إنك فاتح الصفحة من داخل مجلد admin/.</p></div>`;
@@ -1140,7 +1249,7 @@
       $('#pwToggle').textContent = p.type === 'password' ? 'إظهار' : 'إخفاء';
     };
 
-    /* draft: ما بنطبّق مسودة قديمة إذا في نسخة أحدث منشورة */
+    /* المسودة: ما بنطبّقها تلقائيًا أبدًا — القرار لصاحب المطعم */
     let draft = null;
     try { draft = JSON.parse(localStorage.getItem(LS.draft) || 'null'); } catch (_) {}
     if (draft && draft.data && draft.data.menu) {
@@ -1148,18 +1257,20 @@
       const draftTs = (draft.data.settings && draft.data.settings.updated_ts) || 0;
       if (JSON.stringify(draft.data) === JSON.stringify(state.data)) {
         localStorage.removeItem(LS.draft);
-      } else if (draftTs < remoteTs) {
-        state.pendingDraft = draft;
       } else {
-        state.data = draft.data;
-        state.uploads = draft.uploads || {};
-        state.dirty = true;
+        state.pendingDraft = draft;
+        if (draftTs < remoteTs) {
+          setStatus('warn', `في مسودة محفوظة بالمتصفح من ${clockText(draftTs)} — أقدم من المنشور، ما ننصح باستخدامها.`);
+        } else {
+          setStatus('warn', `في مسودة غير منشورة من ${clockText(draftTs)} — افتح «المينيو» لتقرر استخدامها أو تجاهلها.`);
+        }
       }
     }
 
     bindShell();
 
-    if (isAuthed()) enterShell();
+    if (isAuthed() && state.token) enterShell();
+    else if (isAuthed()) sessionStorage.removeItem(LS.auth);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

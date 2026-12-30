@@ -85,14 +85,18 @@ def qr_image(path, px=1200):
     img.convert('RGB').save(path, quality=95)
 
 
-def build(name, w_mm, h_mm, style):
+def build(name, w_mm, h_mm, style, bleed_mm=0):
     S = STYLES[style]
     w, h = w_mm * mm, h_mm * mm
-    c = canvas.Canvas(str(OUT / f'{name}.pdf'), pagesize=(w, h))
+    b = bleed_mm * mm
+    suffix = f'-bleed{bleed_mm}' if bleed_mm else ''
+    c = canvas.Canvas(str(OUT / f'{name}{suffix}.pdf'), pagesize=(w + b * 2, h + b * 2))
     c.setTitle('مأكولات أطيب فادي — QR المنيو')
 
+    if b:
+        c.translate(b, b)  # أصل الإحداثيات = حد القص، والخلفية بتفيض 3مم
     c.setFillColor(NAVY)
-    c.rect(0, 0, w, h, stroke=0, fill=1)
+    c.rect(-b, -b, w + b * 2, h + b * 2, stroke=0, fill=1)
     c.setFillColor(ORANGE)
     c.rect(0, h - 3 * mm, w, 3 * mm, stroke=0, fill=1)
 
@@ -161,9 +165,10 @@ def build(name, w_mm, h_mm, style):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     qr_image(OUT / 'qr-code.png')
-    build('table-10x10', 100, 100, 'sticker')
-    build('stand-a5', 148, 210, 'stand')
-    build('poster-a4', 210, 297, 'poster')
+    sheets = [('table-10x10', 100, 100, 'sticker'), ('stand-a5', 148, 210, 'stand'), ('poster-a4', 210, 297, 'poster')]
+    for name, w, h, style in sheets:
+        build(name, w, h, style)
+        build(name, w, h, style, bleed_mm=3)
     import pymupdf
 
     for name in ('table-10x10', 'stand-a5', 'poster-a4'):

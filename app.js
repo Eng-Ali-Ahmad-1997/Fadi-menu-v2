@@ -773,6 +773,55 @@
   }
 
   /* ---------------- boot ---------------- */
+  /* ---------------- تحديث حيّ: يلتقط تعديلات لوحة التحكم بدون تدخّل الزبون ---------------- */
+  const LIVE_MS = 60000;
+
+  function dataTs() {
+    return Number((state.data && state.data.settings && state.data.settings.updated_ts) || 0);
+  }
+
+  function userBusy() {
+    if (document.hidden) return true;
+    const sheet = $('#sheet');
+    if (sheet && !sheet.hidden) return true;
+    const search = $('#search');
+    if (search && document.activeElement === search && search.value.trim()) return true;
+    return false;
+  }
+
+  async function liveRefresh() {
+    if (userBusy()) return;
+    let data;
+    try {
+      const res = await fetch(`menu-data.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      data = await res.json();
+    } catch (err) {
+      return;
+    }
+    const ts = Number((data.settings && data.settings.updated_ts) || 0);
+    if (!ts || ts === dataTs()) return;
+
+    const y = window.scrollY;
+    const active = state.active;
+    state.data = data;
+    buildModel();
+    loadCart();
+    renderBanner();
+    renderCats();
+    renderMenu();
+    renderFooter();
+    syncChrome();
+    state.active = active;
+    window.scrollTo(0, y);
+    toast('تم تحديث المنيو');
+  }
+
+  setInterval(liveRefresh, LIVE_MS);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) liveRefresh();
+  });
+
   async function boot() {
     try {
       const res = await fetch(`menu-data.json?t=${Date.now()}`, { cache: 'no-store' });

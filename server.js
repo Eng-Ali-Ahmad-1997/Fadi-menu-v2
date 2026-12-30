@@ -286,10 +286,13 @@ async function handleSave(req, res) {
     return sendJson(res, 409, { error: 'STALE_DATA', current_ts: currentTs, base_ts: baseTs });
   }
 
+  // النسخة يحدّدها السيرفر: كل حفظ بيقدّم الرقم، فالتحديث الحيّ عند الزوار ما بيفوته شي
+  next.settings.updated_ts = Math.max(Math.floor(Date.now() / 1000), currentTs + 1);
+
   const bytes = await serialize(() => writeDataFile(next));
   return sendJson(res, 200, {
     ok: true,
-    updated_ts: next.settings.updated_ts || 0,
+    updated_ts: next.settings.updated_ts,
     bytes,
     saved_at: new Date().toISOString(),
   });

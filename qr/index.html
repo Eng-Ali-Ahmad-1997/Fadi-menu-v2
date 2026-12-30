@@ -6,47 +6,32 @@
 <title>QR المنيو — مأكولات أطيب فادي</title>
 <meta name="theme-color" content="#16386B">
 <style>
-  :root{--navy:#16386B;--orange:#F58220;--ink:#12233f;--muted:#6B7C93;--surf:#F6F8FC}
+  :root{--navy:#16386B;--orange:#F58220;--cream:#FBF9F5}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Alexandria",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surf);color:var(--ink)}
-  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 56px}
-  header{background:var(--navy);color:#fff;padding:18px;border-radius:0 0 22px 22px;display:flex;align-items:center;gap:12px;justify-content:center}
-  header img{width:44px;height:44px;border-radius:50%;background:#fff}
-  h1{font-size:1.15rem;margin:0}
-  .card{background:#fff;border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 10px 30px rgba(22,56,107,.08);text-align:center}
-  .qr{width:min(74vw,360px);aspect-ratio:1;display:block;margin:8px auto 4px;border-radius:14px}
-  .url{font-weight:700;font-size:1.05rem;color:var(--navy);direction:ltr;word-break:break-all;margin:6px 0 2px}
-  .hint{color:var(--muted);font-size:.9rem;line-height:1.7}
-  .grid{display:grid;gap:10px;grid-template-columns:1fr;margin-top:14px}
-  @media(min-width:520px){.grid{grid-template-columns:1fr 1fr}}
-  a.btn{display:block;text-decoration:none;background:var(--navy);color:#fff;padding:13px 16px;border-radius:14px;font-size:.95rem}
-  a.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-  a.btn.orange{background:var(--orange)}
-  h2{font-size:1rem;margin:22px 0 4px}
+  body{margin:0;font-family:"Alexandria",system-ui,sans-serif;background:var(--cream);color:var(--navy)}
+  .wrap{max-width:640px;margin:0 auto;padding:22px 16px 48px}
+  h1{font-size:1.1rem;text-align:center;margin:0 0 16px}
+  .card{background:#fff;border:2px solid var(--navy);border-radius:20px;padding:18px;text-align:center}
+  .card img{width:min(78vw,340px);display:block;margin:0 auto}
+  .links{display:grid;gap:10px;grid-template-columns:1fr;margin-top:18px}
+  @media(min-width:520px){.links{grid-template-columns:1fr 1fr}}
+  a{display:block;text-decoration:none;text-align:center;padding:13px;border-radius:14px;font-size:.95rem;
+    background:var(--navy);color:#fff}
+  a.o{background:var(--orange)}
+  a.w{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 </style>
 </head>
 <body>
-<header>
-  <img src="../img/logo-192.png" alt="شعار فادي">
-  <h1>مأكولات أطيب فادي — QR المنيو</h1>
-</header>
-
 <div class="wrap">
-  <div class="card">
-    <img class="qr" src="menu-qr-clean.png" alt="QR المنيو">
-    <div class="url">is.gd/4PSbHF</div>
-    <p class="hint">امسح الكود ← بيطلع زر «Go to website» ← دوس عليه وبيفتح المنيو.<br>
-    الرابط القصير يوجّه تلقائيًا إلى fadi-menu.aliengineer.tech</p>
-  </div>
-
-  <h2>ملفات الطباعة</h2>
-  <div class="grid">
-    <a class="btn orange" href="print/table-10x10.pdf">ملصق طاولة 10×10 — PDF</a>
-    <a class="btn alt" href="print/table-10x10-bleed3.pdf">نفسه + هوامش قص 3مم</a>
-    <a class="btn alt" href="print/stand-a5.pdf">ستاند A5 — PDF</a>
-    <a class="btn alt" href="print/poster-a4.pdf">بوستر A4 — PDF</a>
-    <a class="btn alt" href="menu-qr.png">QR بالشعار (PNG)</a>
-    <a class="btn alt" href="menu-qr.svg">QR فيكتور (SVG)</a>
+  <h1>QR المنيو</h1>
+  <div class="card"><img src="qr-menu.png" alt="QR المنيو"></div>
+  <div class="links">
+    <a class="o" href="print/fadi-qr-table-10x10.pdf">ملصق طاولة 10×10</a>
+    <a class="w" href="print/fadi-qr-table-10x10-bleed3.pdf">10×10 + هوامش قص</a>
+    <a class="w" href="print/fadi-qr-a6.pdf">بطاقة A6</a>
+    <a class="w" href="print/fadi-qr-a5.pdf">بطاقة A5</a>
+    <a class="w" href="print/fadi-qr-a5-bleed3.pdf">A5 + هوامش قص</a>
+    <a href="qr-menu.png">صورة QR (PNG)</a>
   </div>
 </div>
 </body>

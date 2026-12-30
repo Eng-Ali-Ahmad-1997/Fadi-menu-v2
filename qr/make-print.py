@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'qr' / 'print'
 FONTS = ROOT / 'qr' / 'fonts'
 LOGO = ROOT / 'img' / 'logo-512.png'
-URL = 'https://is.gd/fadimenu'
+URL = 'https://is.gd/4PSbHF'
 URL_TEXT = 'fadi-menu.aliengineer.tech'
 
 NAVY = HexColor('#16386B')

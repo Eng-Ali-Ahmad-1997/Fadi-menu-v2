@@ -66,18 +66,18 @@ function loadSessions() {
 }
 
 let sessionsSaveTimer = null;
+function writeSessionsNow() {
+  if (sessionsSaveTimer) { clearTimeout(sessionsSaveTimer); sessionsSaveTimer = null; }
+  try {
+    const tmp = SESSIONS_FILE + '.tmp';
+    require('fs').mkdirSync(DATA_DIR, { recursive: true });
+    require('fs').writeFileSync(tmp, JSON.stringify(Object.fromEntries(sessions)));
+    require('fs').renameSync(tmp, SESSIONS_FILE);
+  } catch (e) { console.error('[server] sessions save failed:', e.message); }
+}
 function saveSessions() {
   if (sessionsSaveTimer) return;
-  sessionsSaveTimer = setTimeout(() => {
-    sessionsSaveTimer = null;
-    try {
-      const obj = Object.fromEntries(sessions);
-      const tmp = SESSIONS_FILE + '.tmp';
-      require('fs').mkdirSync(DATA_DIR, { recursive: true });
-      require('fs').writeFileSync(tmp, JSON.stringify(obj));
-      require('fs').renameSync(tmp, SESSIONS_FILE);
-    } catch (e) { console.error('[server] sessions save failed:', e.message); }
-  }, 300);
+  sessionsSaveTimer = setTimeout(writeSessionsNow, 300);
   sessionsSaveTimer.unref?.();
 }
 
@@ -204,7 +204,7 @@ async function handleLogin(req, res) {
 
   const token = newToken();
   sessions.set(token, Date.now() + SESSION_TTL_MS);
-  saveSessions();
+  writeSessionsNow();
   return sendJson(res, 200, { ok: true, token, expires_in: SESSION_TTL_MS });
 }
 

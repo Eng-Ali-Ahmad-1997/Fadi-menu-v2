@@ -1,0 +1,16 @@
+[Unit]
+Description=Fadi Menu v2 (port 3002)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/fadi-menu-v2
+Environment=PORT=3002
+Environment=DATA_DIR=/var/lib/fadi-menu
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+# البيانات الحيّة (menu-data.json + uploads) في DATA_DIR خارج مجلد الكود
+
+[Install]
+WantedBy=multi-user.target

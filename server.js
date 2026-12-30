@@ -6,6 +6,10 @@
    التشغيل:   node server.js          (أو: PORT=80 node server.js)
    الموقع:    http://<IP أو الدومين>:<PORT>/
    اللوحة:    http://<IP أو الدومين>:<PORT>/admin/
+
+   البيانات الحيّة (menu-data.json + الصور المرفوعة + الجلسات) تُخزَّن في
+   مجلد DATA_DIR (افتراضيًا ./.data، وعلى السيرفر /var/lib/fadi-menu) —
+   أي تحديث للكود أو git pull لا يلمسها.
    ============================================================================= */
 
 'use strict';
@@ -18,12 +22,17 @@ const crypto = require('crypto');
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
-const DATA_FILE = path.join(ROOT, 'menu-data.json');
-const BACKUP_DIR = path.join(ROOT, 'backups');
-const IMG_DIR = path.join(ROOT, 'img');
-const MAX_BODY = 15 * 1024 * 1024;          // حد أقصى لجسم الطلب (لرفع الصور)
-const SESSION_TTL_MS = 12 * 60 * 60 * 1000; // جلسة الحفظ: 12 ساعة
-const KEEP_BACKUPS = 20;                    // عدد النسخ الاحتياطية المحفوظة
+
+// البيانات الحيّة خارج مجلد الكود حتى لا يمحوها أي تحديث git/pull
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, '.data');
+const DATA_FILE = path.join(DATA_DIR, 'menu-data.json');
+const SEED_FILE = path.join(ROOT, 'seed', 'menu-data.json');
+const BACKUP_DIR = path.join(DATA_DIR, 'backups');
+const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
+const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
+const MAX_BODY = 15 * 1024 * 1024;                 // حد أقصى لجسم الطلب (لرفع الصور)
+const SESSION_TTL_MS = Number(process.env.SESSION_TTL_MS) || 30 * 24 * 60 * 60 * 1000; // 30 يوم
+const KEEP_BACKUPS = 30;                           // عدد النسخ الاحتياطية المحفوظة
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -45,11 +54,38 @@ const MIME = {
 
 /* ------------------------------ جلسات الحفظ ------------------------------- */
 
+// الجلسات تُحفظ على القرص: أي إعادة تشغيل للخدمة لا تُفقد تسجيل الدخول
 const sessions = new Map(); // token -> expiry ts
+
+function loadSessions() {
+  try {
+    const raw = JSON.parse(require('fs').readFileSync(SESSIONS_FILE, 'utf8'));
+    const now = Date.now();
+    for (const [t, exp] of Object.entries(raw)) if (Number(exp) > now) sessions.set(t, Number(exp));
+  } catch (_) { /* أول تشغيل: ما في جلسات محفوظة */ }
+}
+
+let sessionsSaveTimer = null;
+function saveSessions() {
+  if (sessionsSaveTimer) return;
+  sessionsSaveTimer = setTimeout(() => {
+    sessionsSaveTimer = null;
+    try {
+      const obj = Object.fromEntries(sessions);
+      const tmp = SESSIONS_FILE + '.tmp';
+      require('fs').mkdirSync(DATA_DIR, { recursive: true });
+      require('fs').writeFileSync(tmp, JSON.stringify(obj));
+      require('fs').renameSync(tmp, SESSIONS_FILE);
+    } catch (e) { console.error('[server] sessions save failed:', e.message); }
+  }, 300);
+  sessionsSaveTimer.unref?.();
+}
 
 setInterval(() => {
   const now = Date.now();
-  for (const [t, exp] of sessions) if (exp < now) sessions.delete(t);
+  let changed = false;
+  for (const [t, exp] of sessions) if (exp < now) { sessions.delete(t); changed = true; }
+  if (changed) saveSessions();
 }, 60 * 1000).unref();
 
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
@@ -61,8 +97,9 @@ function isAuthed(req) {
   const t = m ? m[1].trim() : '';
   if (!t) return false;
   const exp = sessions.get(t);
-  if (!exp || exp < Date.now()) { sessions.delete(t); return false; }
+  if (!exp || exp < Date.now()) { sessions.delete(t); saveSessions(); return false; }
   sessions.set(t, Date.now() + SESSION_TTL_MS); // تمديد تلقائي أثناء الاستخدام
+  saveSessions();
   return true;
 }
 
@@ -99,6 +136,50 @@ async function readDataFile() {
   return JSON.parse(await fsp.readFile(DATA_FILE, 'utf8'));
 }
 
+// كتابات متسلسلة: منع تضارب بين الحفظ وتغيير كلمة السر
+let writeChain = Promise.resolve();
+function serialize(fn) {
+  const next = writeChain.then(fn, fn);
+  writeChain = next.catch(() => {});
+  return next;
+}
+
+async function writeDataFile(next) {
+  await fsp.mkdir(DATA_DIR, { recursive: true });
+  // نسخة احتياطية من آخر نسخة منشورة قبل الكتابة فوقها
+  try {
+    const cur = await fsp.readFile(DATA_FILE);
+    await fsp.mkdir(BACKUP_DIR, { recursive: true });
+    await fsp.writeFile(path.join(BACKUP_DIR, `menu-data-${stamp()}.json`), cur);
+    const files = (await fsp.readdir(BACKUP_DIR)).filter((f) => f.startsWith('menu-data-')).sort();
+    while (files.length > KEEP_BACKUPS) await fsp.unlink(path.join(BACKUP_DIR, files.shift()));
+  } catch (e) {
+    if (e.code !== 'ENOENT') console.error('[server] backup failed (saving anyway):', e.message);
+  }
+
+  // كتابة ذرّية: ملف مؤقت ثم rename
+  const tmp = DATA_FILE + '.tmp';
+  await fsp.writeFile(tmp, JSON.stringify(next, null, 2));
+  await fsp.rename(tmp, DATA_FILE);
+  return (await fsp.stat(DATA_FILE)).size;
+}
+
+// أول تشغيل: إنشاء مجلد البيانات ونسخ البذرة من الريبو
+async function ensureData() {
+  await fsp.mkdir(DATA_DIR, { recursive: true });
+  await fsp.mkdir(UPLOADS_DIR, { recursive: true });
+  try {
+    await fsp.access(DATA_FILE);
+  } catch {
+    try {
+      await fsp.copyFile(SEED_FILE, DATA_FILE);
+      console.log('[server] seeded data from', SEED_FILE);
+    } catch (e) {
+      console.warn('[server] no seed data found:', e.message);
+    }
+  }
+}
+
 /* ------------------------------ API handlers ------------------------------ */
 
 async function handleLogin(req, res) {
@@ -123,7 +204,8 @@ async function handleLogin(req, res) {
 
   const token = newToken();
   sessions.set(token, Date.now() + SESSION_TTL_MS);
-  return sendJson(res, 200, { ok: true, token });
+  saveSessions();
+  return sendJson(res, 200, { ok: true, token, expires_in: SESSION_TTL_MS });
 }
 
 async function handleSave(req, res) {
@@ -137,23 +219,45 @@ async function handleSave(req, res) {
     return sendJson(res, 400, { error: 'INVALID_DATA' });
   }
 
-  // نسخة احتياطية من آخر نسخة منشورة قبل الكتابة فوقها
-  try {
-    const cur = await fsp.readFile(DATA_FILE);
-    await fsp.mkdir(BACKUP_DIR, { recursive: true });
-    await fsp.writeFile(path.join(BACKUP_DIR, `menu-data-${stamp()}.json`), cur);
-    const files = (await fsp.readdir(BACKUP_DIR)).filter((f) => f.startsWith('menu-data-')).sort();
-    while (files.length > KEEP_BACKUPS) await fsp.unlink(path.join(BACKUP_DIR, files.shift()));
-  } catch (e) {
-    console.error('[server] backup failed (saving anyway):', e.message);
-  }
+  const bytes = await serialize(() => writeDataFile(next));
+  return sendJson(res, 200, {
+    ok: true,
+    updated_ts: next.settings.updated_ts || 0,
+    bytes,
+    saved_at: new Date().toISOString(),
+  });
+}
 
-  // كتابة ذرّية: ملف مؤقت ثم rename
-  const tmp = DATA_FILE + '.tmp';
-  await fsp.writeFile(tmp, JSON.stringify(next, null, 2));
-  await fsp.rename(tmp, DATA_FILE);
+// تغيير كلمة السر فورًا على السيرفر (بدون الاعتماد على «حفظ ونشر»)
+async function handlePassword(req, res) {
+  if (!isAuthed(req)) return sendJson(res, 401, { error: 'UNAUTHORIZED' });
 
-  return sendJson(res, 200, { ok: true });
+  let body;
+  try { body = JSON.parse((await readBody(req, 64 * 1024)).toString('utf8')); }
+  catch { return sendJson(res, 400, { error: 'BAD_JSON' }); }
+
+  const current = String(body.current_password || '');
+  const nextPass = String(body.new_password || '');
+
+  if (nextPass.length < 8) return sendJson(res, 400, { error: 'PASSWORD_TOO_SHORT' });
+
+  return serialize(async () => {
+    let data;
+    try { data = await readDataFile(); }
+    catch { return sendJson(res, 500, { error: 'DATA_UNREADABLE' }); }
+
+    const admin = data?.settings?.admin || {};
+    if (!admin.password_sha256 || sha256(current) !== admin.password_sha256) {
+      await new Promise((r) => setTimeout(r, 400));
+      return sendJson(res, 403, { error: 'BAD_CURRENT_PASSWORD' });
+    }
+
+    data.settings = data.settings || {};
+    data.settings.admin = { ...admin, password_sha256: sha256(nextPass) };
+    data.settings.updated_ts = Math.floor(Date.now() / 1000);
+    await writeDataFile(data);
+    return sendJson(res, 200, { ok: true, updated_ts: data.settings.updated_ts });
+  });
 }
 
 async function handleUpload(req, res) {
@@ -170,16 +274,33 @@ async function handleUpload(req, res) {
   const buf = Buffer.from(String(body.data || ''), 'base64');
   if (!buf.length || buf.length > 6 * 1024 * 1024) return sendJson(res, 400, { error: 'BAD_SIZE' });
 
-  await fsp.mkdir(IMG_DIR, { recursive: true });
+  await fsp.mkdir(UPLOADS_DIR, { recursive: true });
   const name = `bb-${Date.now()}.${ext}`;
-  await fsp.writeFile(path.join(IMG_DIR, name), buf);
-  return sendJson(res, 200, { ok: true, path: `img/${name}` });
+  await fsp.writeFile(path.join(UPLOADS_DIR, name), buf);
+  return sendJson(res, 200, { ok: true, path: `uploads/${name}` });
 }
 
 /* ------------------------------ static files ------------------------------ */
 
 async function serveStatic(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
+
+  // صور لوحة التحكم: /uploads/<file> ثم أي <dir>/bb-*.jpg قديم يُبحث عنه في مجلد الرفع
+  const base = path.basename(rel);
+  if (rel.startsWith('/uploads/') || /^bb-[\w-]+\.(png|jpe?g|webp)$/i.test(base)) {
+    const candidate = path.join(UPLOADS_DIR, base);
+    const stUp = await fsp.stat(candidate).catch(() => null);
+    if (stUp && stUp.isFile()) {
+      const extUp = path.extname(candidate).toLowerCase();
+      return send(res, 200, await fsp.readFile(candidate), {
+        'Content-Type': MIME[extUp] || 'application/octet-stream',
+        'Cache-Control': 'public, max-age=3600',
+        'X-Content-Type-Options': 'nosniff',
+      });
+    }
+    if (rel.startsWith('/uploads/')) return send(res, 404, 'Not found');
+  }
+
   let abs = path.normalize(path.join(ROOT, rel));
   if (abs !== ROOT && !abs.startsWith(ROOT + path.sep)) return send(res, 403, 'Forbidden');
 
@@ -189,6 +310,11 @@ async function serveStatic(req, res, pathname) {
     st = await fsp.stat(abs).catch(() => null);
   }
   if (!st || !st.isFile()) {
+    // مسار بيانات المنيو الحيّ يُقدَّم دائمًا من مجلد البيانات
+    if (rel === '/menu-data.json') {
+      const body = await fsp.readFile(DATA_FILE).catch(() => null);
+      if (body) return send(res, 200, body, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-cache' });
+    }
     // صفحة 404 للمسارات غير الموجودة (طلبات الصفحات فقط)
     const notFound = path.join(ROOT, '404.html');
     if (await fsp.stat(notFound).catch(() => null)) {
@@ -203,7 +329,7 @@ async function serveStatic(req, res, pathname) {
   const noCache = ext === '.html' || ext === '.json';
   const headers = {
     'Content-Type': type,
-    'Cache-Control': noCache ? 'no-cache' : 'public, max-age=86400',
+    'Cache-Control': noCache ? 'no-cache' : 'public, max-age=3600',
   };
   return send(res, 200, await fsp.readFile(abs), headers);
 }
@@ -219,7 +345,17 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/login' && req.method === 'POST') return await handleLogin(req, res);
     if (p === '/api/session' && req.method === 'GET') return sendJson(res, isAuthed(req) ? 200 : 401, { ok: isAuthed(req) });
     if (p === '/api/save' && req.method === 'POST') return await handleSave(req, res);
+    if (p === '/api/password' && req.method === 'POST') return await handlePassword(req, res);
     if (p === '/api/upload' && req.method === 'POST') return await handleUpload(req, res);
+    if (p === '/api/data' && req.method === 'GET') {
+      const data = await readDataFile();
+      return sendJson(res, 200, { ok: true, updated_ts: data?.settings?.updated_ts || 0 });
+    }
+    if (p === '/api/health' || p === '/health') {
+      let ts = 0;
+      try { ts = (await readDataFile())?.settings?.updated_ts || 0; } catch (_) {}
+      return sendJson(res, 200, { ok: true, updated_ts: ts, uptime_s: Math.round(process.uptime()) });
+    }
     if (p.startsWith('/api/')) return sendJson(res, 404, { error: 'NOT_FOUND' });
 
     return await serveStatic(req, res, url.pathname);
@@ -229,8 +365,14 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+ensureData()
+  .then(() => { loadSessions(); })
+  .catch((e) => console.error('[server] init error:', e.message));
+
 server.listen(PORT, HOST, () => {
   console.log(`✅ مأكولات أطيب فادي يعمل الآن:`);
   console.log(`   الموقع:  http://localhost:${PORT}/`);
   console.log(`   اللوحة:  http://localhost:${PORT}/admin/`);
+  console.log(`   البيانات: ${DATA_FILE}`);
+  console.log(`   الصور:    ${UPLOADS_DIR}`);
 });

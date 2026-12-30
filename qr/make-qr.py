@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'qr'
-URL = sys.argv[1] if len(sys.argv) > 1 else 'https://tomasloper266-svg.github.io/Fadi-menu-v2/'
+URL = sys.argv[1] if len(sys.argv) > 1 else 'https://fadi-menu.aliengineer.tech/'
 DARK = (43, 26, 16)
 LIGHT = (255, 253, 249)
 

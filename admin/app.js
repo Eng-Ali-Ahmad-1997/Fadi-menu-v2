@@ -23,6 +23,7 @@
     token: '',
     cfg: { path: 'menu-data.json' },
     imgVer: 0,
+    baseTs: 0,
     lastPublish: null
   };
 
@@ -220,8 +221,8 @@
   }
 
   /* ================= server api ================= */
-  async function api(method, url, body) {
-    const opts = { method, headers: {} };
+  async function api(method, url, body, extraHeaders) {
+    const opts = { method, headers: { ...(extraHeaders || {}) } };
     if (body !== undefined) {
       opts.headers['Content-Type'] = 'application/json';
       opts.body = JSON.stringify(body);
@@ -274,8 +275,9 @@
       btn.textContent = 'نشر البيانات…';
       state.data.settings = state.data.settings || {};
       state.data.settings.updated_ts = Math.floor(Date.now() / 1000);
-      const saved = await api('POST', '/api/save', state.data);
+      const saved = await api('POST', '/api/save', state.data, { 'X-Base-Ts': String(state.baseTs || 0) });
       const savedTs = saved.updated_ts || state.data.settings.updated_ts;
+      state.baseTs = Number(savedTs) || 0;
 
       // تحقّق حقيقي: نقرأ النسخة المخزّنة على السيرفر ونتأكد إنها نفس اللي حفظناها
       const verify = await fetch(`../menu-data.json?t=${Date.now()}`, { cache: 'no-store' })
@@ -299,6 +301,12 @@
         setStatus('err', '⚠ ما انحفظ شي: انتهت جلسة السيرفر. سجّل الدخول من جديد وأعد النشر.', 'تسجيل الدخول', () => setView('publish'));
         toast('انتهت جلسة السيرفر — ما انحفظ أي تغيير', 'err');
         setView('publish');
+      } else if (e.message === 'STALE_DATA') {
+        setStatus('warn', '⚠ في تعديلات أحدث على السيرفر من جهاز/جلسة تانية — ما انحفظ شي. حدّث البيانات ثم أعد النشر.', 'تحديث من السيرفر', () => pullRemote());
+        toast('حدا عدّل المنيو بعدك — حدّث قبل الحفظ', 'err');
+      } else if (e.message === 'EMPTY_MENU_GUARD') {
+        setStatus('err', '⚠ المنيو فاضي بالكامل — رفض السيرفر الحفظ. أضف صنف واحد على الأقل ثم أعد النشر.', 'إعادة المحاولة', () => publish());
+        toast('رفض السيرفر حفظ منيو فاضي', 'err');
       } else {
         setStatus('err', '⚠ ما انحفظ شي على السيرفر: ' + e.message, 'إعادة المحاولة', () => publish());
         toast('فشل النشر: ' + e.message, 'err');
@@ -315,6 +323,7 @@
       const res = await fetch(`../${state.cfg.path}?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       state.data = await res.json();
+      state.baseTs = Number(state.data?.settings?.updated_ts || 0);
       state.uploads = {};
       clearDirty();
       saveDraft();
@@ -1226,6 +1235,7 @@
       const res = await fetch(`../${state.cfg.path}?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       state.data = await res.json();
+      state.baseTs = Number(state.data?.settings?.updated_ts || 0);
     } catch (e) {
       $('#login').innerHTML = `<div class="login-card"><h1>تعذّر تحميل البيانات</h1>
         <p class="muted">${esc(e.message)}</p><p class="muted tiny">تأكد إنك فاتح الصفحة من داخل مجلد admin/.</p></div>`;

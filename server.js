@@ -30,6 +30,7 @@ const SEED_FILE = path.join(ROOT, 'seed', 'menu-data.json');
 const BACKUP_DIR = path.join(DATA_DIR, 'backups');
 const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
+const LAST_GOOD_FILE = path.join(DATA_DIR, 'menu-data.last-good.json');
 const MAX_BODY = 15 * 1024 * 1024;                 // حد أقصى لجسم الطلب (لرفع الصور)
 const SESSION_TTL_MS = Number(process.env.SESSION_TTL_MS) || 30 * 24 * 60 * 60 * 1000; // 30 يوم
 const KEEP_BACKUPS = 30;                           // عدد النسخ الاحتياطية المحفوظة
@@ -157,27 +158,78 @@ async function writeDataFile(next) {
     if (e.code !== 'ENOENT') console.error('[server] backup failed (saving anyway):', e.message);
   }
 
-  // كتابة ذرّية: ملف مؤقت ثم rename
+  // كتابة ذرّية + fsync: الملف إما النسخة القديمة كاملة أو الجديدة كاملة، حتى مع انقطاع كهرباء
   const tmp = DATA_FILE + '.tmp';
-  await fsp.writeFile(tmp, JSON.stringify(next, null, 2));
+  const payload = JSON.stringify(next, null, 2);
+  const fh = await fsp.open(tmp, 'w');
+  try {
+    await fh.writeFile(payload);
+    await fh.sync();
+  } finally {
+    await fh.close();
+  }
   await fsp.rename(tmp, DATA_FILE);
-  return (await fsp.stat(DATA_FILE)).size;
+  try { const dir = await fsp.open(DATA_DIR, 'r'); await dir.sync(); await dir.close(); } catch (_) {}
+  // نسخة «آخر حالة سليمة»: تُستخدم للاستعادة إذا تلف الملف الأساسي
+  try { await fsp.copyFile(DATA_FILE, LAST_GOOD_FILE); } catch (e) { console.error('[server] last-good copy failed:', e.message); }
+  return Buffer.byteLength(payload);
 }
 
-// أول تشغيل: إنشاء مجلد البيانات ونسخ البذرة من الريبو
+const countItems = (d) =>
+  Object.values((d && d.menu) || {}).reduce((n, s) => n + (Array.isArray(s?.items) ? s.items.length : 0), 0);
+
+const isMenuData = (o) => !!o && typeof o === 'object' && !!o.menu && typeof o.menu === 'object' && !!o.settings;
+
+async function readJsonFile(file) {
+  return JSON.parse(await fsp.readFile(file, 'utf8'));
+}
+
+async function newestBackup() {
+  try {
+    const files = (await fsp.readdir(BACKUP_DIR)).filter((f) => /^menu-data-.*\.json$/.test(f)).sort().reverse();
+    for (const f of files) {
+      const full = path.join(BACKUP_DIR, f);
+      try { if (isMenuData(await readJsonFile(full))) return full; } catch (_) { /* تجاهل التالف */ }
+    }
+  } catch (_) {}
+  return null;
+}
+
+// عند الإقلاع: لا نكتب فوق بيانات سليمة أبدًا. نستعيد من نسخة احتياطية/الملف القديم عند النقص أو التلف فقط.
 async function ensureData() {
   await fsp.mkdir(DATA_DIR, { recursive: true });
   await fsp.mkdir(UPLOADS_DIR, { recursive: true });
-  try {
-    await fsp.access(DATA_FILE);
-  } catch {
-    try {
-      await fsp.copyFile(SEED_FILE, DATA_FILE);
-      console.log('[server] seeded data from', SEED_FILE);
-    } catch (e) {
-      console.warn('[server] no seed data found:', e.message);
-    }
+
+  let current = null;
+  try { current = await readJsonFile(DATA_FILE); } catch (_) {}
+
+  if (isMenuData(current)) return;
+
+  if (current === null) {
+    try { await fsp.access(DATA_FILE); } catch (_) { current = undefined; } // undefined = الملف غير موجود
   }
+
+  const sources = [];
+  if (current !== undefined) {
+    const bad = `${DATA_FILE}.corrupt-${stamp()}`;
+    try { await fsp.rename(DATA_FILE, bad); console.error('[server] بيانات غير صالحة → حُفظت في', bad); } catch (_) {}
+    sources.push(['malformed file', bad]);
+  }
+  sources.push(['last good copy', LAST_GOOD_FILE], ['backup', await newestBackup()],
+    ['legacy repo copy', path.join(ROOT, 'menu-data.json')], ['seed', SEED_FILE]);
+
+  for (const [label, file] of sources) {
+    if (!file) continue;
+    try {
+      const data = label === 'malformed file' ? null : await readJsonFile(file);
+      if (isMenuData(data)) {
+        await fsp.copyFile(file, DATA_FILE);
+        console.log(`[server] استُعيدت البيانات من ${label}: ${file}`);
+        return;
+      }
+    } catch (_) {}
+  }
+  console.error('[server] ⚠️ ما في بيانات صالحة ولا نسخة احتياطية — الخدمة ستعمل بدون بيانات محليّة');
 }
 
 /* ------------------------------ API handlers ------------------------------ */
@@ -217,6 +269,21 @@ async function handleSave(req, res) {
 
   if (!next || typeof next !== 'object' || !next.menu || typeof next.menu !== 'object' || !next.settings) {
     return sendJson(res, 400, { error: 'INVALID_DATA' });
+  }
+
+  // ← حماية من مسح المنيو بالغلط: طلب فاضي بينما المنشور فيه أصناف → مرفوض
+  const incomingItems = countItems(next);
+  let current = null;
+  try { current = await readDataFile(); } catch (_) {}
+  if (incomingItems === 0 && current && countItems(current) > 0) {
+    return sendJson(res, 409, { error: 'EMPTY_MENU_GUARD', current_items: countItems(current) });
+  }
+
+  // ← حماية من الكتابة فوق تعديلات أحدث: العميل يرسل نسخة الأساس إلّي بنى عليها
+  const baseTs = Number(req.headers['x-base-ts'] || 0);
+  const currentTs = Number(current?.settings?.updated_ts || 0);
+  if (baseTs > 0 && currentTs > baseTs) {
+    return sendJson(res, 409, { error: 'STALE_DATA', current_ts: currentTs, base_ts: baseTs });
   }
 
   const bytes = await serialize(() => writeDataFile(next));

@@ -6,7 +6,7 @@ set -euo pipefail
 
 APP_DIR="${APP_DIR:-/opt/fadi-menu-v2}"
 DATA_DIR="${DATA_DIR:-/var/lib/fadi-menu}"
-BRANCH="${BRANCH:-fix/persistence-and-theme}"  # بعد دمج الـPR بدّلها لفرع main
+BRANCH="${BRANCH:-feat/branches-management}"
 SERVICE="${SERVICE:-fadi-menu2}"
 HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:3002/api/health}"
 BACKUP_ROOT="${BACKUP_ROOT:-/root/fadi-backups}"

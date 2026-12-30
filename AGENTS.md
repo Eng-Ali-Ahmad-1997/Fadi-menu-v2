@@ -21,9 +21,22 @@ that was the original bug (client edits reverted after ~12h because a deploy ove
   domain `https://fadi-menu.aliengineer.tech`.
 - Deploy: `sudo /opt/fadi-menu-v2/deploy/deploy.sh` (backup → `git fetch` + `reset --hard FETCH_HEAD`
   → assert data hash unchanged → restart → `/api/health` probe → auto-rollback on failure).
-- Backups: `fadi-menu-backup.timer` daily 03:30 into `/root/fadi-backups` (keeps 30).
-- The server's git remote fetch refspec was originally pinned to one branch; `deploy.sh` uses
-  `FETCH_HEAD` to work regardless. If you `git reset --hard origin/<branch>`, fetch that ref first.
+  It follows the default branch `feat/branches-management` (`BRANCH=` in the script).
+- Git access from the server uses the SSH deploy key `/root/.ssh/fadi_deploy` via the
+  `github-fadi-menu` host alias in `/root/.ssh/config` (read-only). No personal token on the box —
+  keep it that way; remove the key from repo settings if the VPS is rebuilt.
+- Backups: `fadi-menu-backup.timer` daily 03:30 into `/root/fadi-backups` (keeps 30), plus
+  `backups/` (30 snapshots taken before every save) inside `DATA_DIR`.
+
+## Anti-regression rules (client edits must never revert)
+- Never let code live where data lives. `git clean -fdx` in `/opt/fadi-menu-v2` must always be safe.
+- Startup never overwrites a valid data file: recovery order is `menu-data.last-good.json` →
+  newest `backups/` snapshot → legacy repo copy → `seed/`. A malformed file is kept as
+  `menu-data.json.corrupt-<ts>`.
+- `/api/save` refuses (409 `EMPTY_MENU_GUARD`) to wipe a non-empty menu, and refuses
+  (409 `STALE_DATA`) a payload built on an older version (`X-Base-Ts` header) so a stale tab
+  cannot overwrite newer edits.
+- Writes are serialized, `fsync`ed, and atomic (tmp + rename).
 
 ## API surface
 `POST /api/login` → `{token}` · `GET /api/session` · `POST /api/save` (raw menu-data object body,

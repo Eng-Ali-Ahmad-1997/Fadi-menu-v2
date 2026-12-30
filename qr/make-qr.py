@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'qr'
 URL = sys.argv[1] if len(sys.argv) > 1 else 'https://fadi-menu.aliengineer.tech/'
-DARK = (43, 26, 16)
+DARK = (22, 56, 107)
 LIGHT = (255, 253, 249)
 
 
@@ -29,7 +29,7 @@ def main():
     OUT.mkdir(exist_ok=True)
 
     img = build().make_image(fill_color=DARK, back_color=LIGHT).convert('RGB')
-    img = img.resize((2000, 2000), Image.NEAREST)
+    img = img.resize((1200, 1200), Image.LANCZOS)
 
     logo = Image.open(ROOT / 'img' / 'logo-512.png').convert('RGBA')
     side = int(img.width * 0.21)
@@ -46,7 +46,7 @@ def main():
 
     build(image_factory=SvgPathImage).make_image().save(OUT / 'menu-qr.svg')
     print(f'QR -> {URL}')
-    print(f'  {OUT / "menu-qr.png"}  (2000x2000)')
+    print(f'  {OUT / "menu-qr.png"}  (1200x1200)')
     print(f'  {OUT / "menu-qr.svg"}  (vector)')
 
 

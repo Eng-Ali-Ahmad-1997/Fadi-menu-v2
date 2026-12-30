@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""توليد QR المنيو (طباعة + شاشة) — إطار مزدوج، حكي قليل.
+"""QR المنيو — نفس تنسيق البوستر المرجعي بألوان الهوية (كحلي/برتقالي).
 
+كل القياسات نِسَب من عرض الصفحة، فبتطلع متطابقة على كل المقاسات.
 Usage: python3 qr/make-qr.py
 """
 from pathlib import Path
@@ -22,7 +23,6 @@ OUT = ROOT / 'qr' / 'print'
 FONTS = ROOT / 'qr' / 'fonts'
 LOGO = ROOT / 'img' / 'logo-512.png'
 
-# رابط قصير: تطبيقات أندرويد ما بتعتبر نطاق .tech رابطًا
 URL = 'https://is.gd/4PSbHF'
 
 NAVY = HexColor('#16386B')
@@ -32,14 +32,6 @@ WHITE = HexColor('#FFFFFF')
 
 pdfmetrics.registerFont(TTFont('ArB', str(FONTS / 'NotoNaskhArabic-Bold.ttf')))
 pdfmetrics.registerFont(TTFont('Lat', str(FONTS / 'Poppins-SemiBold.ttf')))
-
-# قياسات المليمتر لكل قالب: خطوط، شعار، هوامش
-TPL = {
-    'portrait': dict(ref=148, inset=8, logo=30, top=14, gap_logo=10, title=24, gap_title=9,
-                     sub=10, gap_sub=7, foot=13, foot_y=18, gap_qr=8, side_pad=12),
-    'square': dict(ref=100, inset=6, logo=16, top=6, gap_logo=0, title=0, gap_title=0,
-                   sub=0, gap_sub=0, foot=10, foot_y=8, gap_qr=5, side_pad=10),
-}
 
 
 def ar(text):
@@ -54,15 +46,25 @@ def qr_png(path, px):
     img.resize((px, px), Image.LANCZOS).save(path, optimize=True)
 
 
-def sheet(path, w_mm, h_mm, template, bleed_mm=0):
-    t = TPL[template]
-    k = min(w_mm, h_mm) / t['ref']  # كل المقاسات تتناسب مع مقاس الورقة
+def diamond(c, cx, cy, r, color):
+    p = c.beginPath()
+    p.moveTo(cx, cy + r)
+    p.lineTo(cx + r, cy)
+    p.lineTo(cx, cy - r)
+    p.lineTo(cx - r, cy)
+    p.close()
+    c.setFillColor(color)
+    c.drawPath(p, stroke=0, fill=1)
 
-    def d(v):
-        return v * k * mm
 
+def sheet(path, w_mm, h_mm, bleed_mm=0):
     w, h = w_mm * mm, h_mm * mm
     b = bleed_mm * mm
+    W = w  # مرجع النِّسَب
+
+    def f(v):
+        return v * W
+
     c = canvas.Canvas(str(path), pagesize=(w + b * 2, h + b * 2))
     c.setTitle('مأكولات أطيب فادي — QR')
     c.translate(b, b)
@@ -70,53 +72,58 @@ def sheet(path, w_mm, h_mm, template, bleed_mm=0):
     c.setFillColor(CREAM)
     c.rect(-b, -b, w + b * 2, h + b * 2, stroke=0, fill=1)
 
-    i = d(t['inset'])
+    # إطار مزدوج بزوايا مدوّرة
     c.setStrokeColor(NAVY)
-    c.setLineWidth(1.1)
-    c.rect(i, i, w - i * 2, h - i * 2, stroke=1, fill=0)
-    c.setStrokeColor(ORANGE)
-    c.setLineWidth(.5)
-    j = i + d(2.2)
-    c.rect(j, j, w - j * 2, h - j * 2, stroke=1, fill=0)
+    c.setLineWidth(1.2)
+    o = f(.019)
+    c.roundRect(o, o, w - o * 2, h - o * 2, f(.026), stroke=1, fill=0)
+    c.setLineWidth(.6)
+    i = f(.040)
+    c.roundRect(i, i, w - i * 2, h - i * 2, f(.020), stroke=1, fill=0)
 
     cx = w / 2
-    y = h - d(t['top'])
-    logo = d(t['logo'])
+
+    # توسيط عمودي للكتلة كاملة (ارتفاعها ≈ 1.248 من العرض)
+    logo = f(.155)
+    y = h - max((h - 1.248 * W) / 2, f(.030))
     c.drawImage(ImageReader(str(LOGO)), cx - logo / 2, y - logo, logo, logo, mask='auto')
 
-    y -= logo + d(t['gap_logo'])
-    if t['title']:
-        c.setFillColor(NAVY)
-        c.setFont('ArB', t['title'] * k)
-        c.drawCentredString(cx, y, ar('مأكولات أطيب فادي'))
-        y -= d(5)
-
-    if t['sub']:
-        y -= d(t['gap_title'])
-        c.setFillColor(ORANGE)
-        c.setFont('Lat', t['sub'] * k)
-        c.drawCentredString(cx, y, 'F A D I   B E S T')
-
-        y -= d(t['gap_sub'])
-        c.setStrokeColor(ORANGE)
-        c.setLineWidth(.6)
-        c.line(cx - d(26), y, cx - d(4), y)
-        c.line(cx + d(4), y, cx + d(26), y)
-        c.setFillColor(ORANGE)
-        c.circle(cx, y, d(1.4), stroke=0, fill=1)
-
-    foot_y = i + d(t['foot_y'])
+    # العنوان
+    y -= logo + f(.050)
     c.setFillColor(NAVY)
-    c.setFont('ArB', t['foot'] * k)
-    c.drawCentredString(cx, foot_y, ar('امسح الكود واستعرض المنيو'))
+    c.setFont('ArB', f(.062))
+    c.drawCentredString(cx, y, ar('مأكولات أطيب فادي'))
 
-    qr_bottom = foot_y + d(7)
-    qr_top = y - d(t['gap_qr'])
-    side = min(w - (i + d(t['side_pad'])) * 2, qr_top - qr_bottom)
-    pad = d(4)
+    # سطر إنجليزي
+    y -= f(.040)
+    c.setFillColor(ORANGE)
+    c.setFont('Lat', f(.026))
+    c.drawCentredString(cx, y, 'F A D I   B E S T   ·   M E N U')
+
+    # فاصل + معيّن
+    y -= f(.038)
+    c.setStrokeColor(NAVY)
+    c.setLineWidth(.6)
+    c.line(cx - f(.200), y, cx - f(.038), y)
+    c.line(cx + f(.038), y, cx + f(.200), y)
+    diamond(c, cx, y, f(.011), ORANGE)
+
+    # صندوق الـQR
+    box = f(.690)
+    box_top = y - f(.030)
+    bx, by = cx - box / 2, box_top - box
     c.setFillColor(WHITE)
-    c.roundRect(cx - side / 2 - pad, qr_bottom - pad, side + pad * 2, side + pad * 2, d(3), stroke=0, fill=1)
-    c.drawImage(ImageReader(str(OUT / 'qr.png')), cx - side / 2, qr_bottom, side, side)
+    c.setStrokeColor(NAVY)
+    c.setLineWidth(.9)
+    c.roundRect(bx, by, box, box, f(.022), stroke=1, fill=1)
+
+    inner = box - f(.085)
+    c.drawImage(ImageReader(str(OUT / 'qr.png')), cx - inner / 2, by + f(.0425), inner, inner)
+
+    # الجملة السفلية
+    c.setFillColor(NAVY)
+    c.setFont('ArB', f(.040))
+    c.drawCentredString(cx, by - f(.058), ar('امسح الكود واستعرض المنيو'))
 
     c.showPage()
     c.save()
@@ -127,14 +134,9 @@ def main():
     qr_png(OUT / 'qr.png', 1400)
     qr_png(ROOT / 'qr' / 'qr-menu.png', 1200)
 
-    jobs = [
-        ('fadi-qr-table-10x10', 100, 100, 'square'),
-        ('fadi-qr-a6', 105, 148, 'portrait'),
-        ('fadi-qr-a5', 148, 210, 'portrait'),
-    ]
-    for name, w, h, tpl in jobs:
-        sheet(OUT / f'{name}.pdf', w, h, tpl)
-        sheet(OUT / f'{name}-bleed3.pdf', w, h, tpl, bleed_mm=3)
+    for name, w, h in (('fadi-qr-a6', 105, 148), ('fadi-qr-a5', 148, 210)):
+        sheet(OUT / f'{name}.pdf', w, h)
+        sheet(OUT / f'{name}-bleed3.pdf', w, h, bleed_mm=3)
         doc = pymupdf.open(OUT / f'{name}.pdf')
         doc[0].get_pixmap(dpi=300).save(OUT / f'{name}.png')
         doc.close()

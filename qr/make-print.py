@@ -65,7 +65,7 @@ def fs(height_mm, fill=.72):
 
 
 def qr_image(path, px=1200):
-    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H, box_size=20, border=2)
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_Q, box_size=20, border=4)
     qr.add_data(URL)
     qr.make(fit=True)
     img = qr.make_image(
@@ -75,7 +75,7 @@ def qr_image(path, px=1200):
     ).convert('RGB')
     img = img.resize((px, px), Image.LANCZOS)
     logo = Image.open(LOGO).convert('RGBA')
-    side = int(px * .18)
+    side = int(px * .15)
     logo = logo.resize((side, side), Image.LANCZOS)
     pad = int(side * .14)
     plate = Image.new('RGBA', (side + pad * 2, side + pad * 2), (255, 255, 255, 255))
